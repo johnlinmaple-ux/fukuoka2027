@@ -63,8 +63,23 @@ const KEYS={todo:'fukuoka2027_v3_todos',expense:'fukuoka2027_v3_expenses',rate:'
 const defaults=['確認護照效期','確認機票與座位','確認兩間飯店訂房資料','確認網路／eSIM','準備日幣與信用卡','確認太宰府及竈門神社交通','確認門司港／唐戶船班','出發前確認賞櫻花況','整理行李與充電器'];
 const safeRead=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}};
 const safeWrite=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){return false}};
-let todos=safeRead(KEYS.todo,null);if(!Array.isArray(todos)){todos=defaults.map(t=>({id:crypto.randomUUID(),text:t,done:false}));safeWrite(KEYS.todo,todos)}
-let expenses=safeRead(KEYS.expense,[]);if(!Array.isArray(expenses))expenses=[];
+let todos=safeRead(KEYS.todo,null);
+if(!Array.isArray(todos)){
+ const legacy=safeRead('fukuokaTodos',null);
+ todos=Array.isArray(legacy)?legacy.map(x=>({id:crypto.randomUUID(),text:x.text||x.t||'',done:!!x.done})):defaults.map(t=>({id:crypto.randomUUID(),text:t,done:false}));
+ safeWrite(KEYS.todo,todos);
+}
+let expenses=safeRead(KEYS.expense,null);
+if(!Array.isArray(expenses)){
+ const legacy=safeRead('fukuokaExpenses',{});
+ expenses=[];
+ if(legacy&&typeof legacy==='object')Object.entries(legacy).forEach(([card,rows])=>(Array.isArray(rows)?rows:[]).forEach(r=>{
+  const pre=Number(r.pre)||Number(r.total)||0;
+  expenses.push({id:crypto.randomUUID(),card,date:r.date||'',currency:r.currency||'JPY',amount:pre,tax:pre>0?(Number(r.tax)||0)/pre:0,merchant:r.merchant||'未填店家',qualifier:r.qualifier||'standard'});
+ }));
+ safeWrite(KEYS.expense,expenses);
+}
+
 let rate=Number(safeRead(KEYS.rate,.2065))||.2065;
 const configs={
  union:{name:'聯邦吉鶴',base:2.5,cap:600,bonus:3},fubon:{name:'富邦 J',base:3,cap:1000,bonus:3},uniopen:{name:'中信 Uniopen',base:3,cap:500,bonus:8},linepay:{name:'中信 LinePay',base:2.8,cap:450,bonus:2.2},dbs:{name:'星展 eco',base:1,cap:600,bonus:4},cube:{name:'國泰 Cube',base:3},richart:{name:'台新 Richart',base:3.3}
