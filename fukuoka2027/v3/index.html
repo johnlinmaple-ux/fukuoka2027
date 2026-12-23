@@ -1,315 +1,107 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fffcf6">
-<title>福岡 2027｜5天4夜自由行</title>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e8"><title>福岡散步日記｜2027</title>
 <style>
-:root{--paper:#fffcf6;--ink:#51463e;--coral:#f2a497;--yellow:#f6d27a;--blue:#a8d3e6;--green:#b9daa5;--muted:#81766c;--line:#51463e;--white:#fffefa;--shadow:3px 3px 0 var(--ink)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft JhengHei","Arial","Huninn",sans-serif;line-height:1.65}button,input,select{font:inherit;color:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:20;background:rgba(255,252,246,.96);border-bottom:2px solid var(--ink);padding:10px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;white-space:nowrap}.nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.nav button,.daytabs button{border:2px solid var(--ink);background:var(--white);border-radius:999px;padding:7px 13px;font-weight:700}.nav button.active,.daytabs button.active{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}main{max-width:1100px;margin:auto;padding:26px 20px 70px}.view{display:none}.view.active{display:block}.hero{border:3px solid var(--ink);border-radius:26px;background:#fff8e9;padding:clamp(22px,5vw,54px);position:relative;overflow:hidden;box-shadow:var(--shadow)}.eyebrow{letter-spacing:.16em;font-weight:800;color:var(--muted)}h1{font-size:clamp(2rem,6vw,4.2rem);line-height:1.18;margin:8px 0 12px}h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 16px;text-align:center}h3{margin:0 0 8px}.hero p{max-width:650px}.dog{width:180px;max-width:35%;position:absolute;right:5%;bottom:8%;animation:bob 1s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px)}}.countdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.countbox{background:var(--white);border:2px solid var(--ink);border-radius:15px;padding:10px 16px;min-width:82px;text-align:center}.countbox strong{display:block;font-size:1.7rem}.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:800;background:var(--white)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--white);border:2px solid var(--ink);border-radius:19px;padding:18px;box-shadow:2px 2px 0 var(--ink)}.card.coral{background:#fff0eb}.card.blue{background:#edf7fb}.card.green{background:#f0f8eb}.card.yellow{background:#fff7df}.center{text-align:center}.muted{color:var(--muted)}.flighttime{font-size:1.65rem;font-weight:900}.route{display:flex;align-items:center;justify-content:center;gap:15px;margin:12px 0}.route .line{height:2px;background:var(--ink);width:70px;position:relative}.route .line:after{content:"✈";position:absolute;left:28px;top:-17px;background:var(--white);padding:0 5px}.hotelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hotelmap{height:145px;border:1.5px dashed var(--ink);border-radius:12px;background:repeating-linear-gradient(45deg,#f6f0e4,#f6f0e4 10px,#eee7d9 10px,#eee7d9 20px);display:grid;place-items:center;margin-top:12px;color:var(--muted)}.daytabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.daypanel{display:none}.daypanel.active{display:block;animation:pop .25s ease}@keyframes pop{50%{transform:translateY(-3px)}}.dayhead{text-align:center;margin-bottom:18px}.dayhead .date{font-weight:800;color:var(--muted)}.dayart{display:flex;justify-content:center;gap:18px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}.sticker{width:105px;height:95px}.timeline{max-width:820px;margin:auto}.event{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed #c8bdb0}.event time{font-weight:900;color:#8a6254}.event strong{display:block}.transport{display:inline-block;background:#edf7fb;border:1px solid #6c9cb1;border-radius:8px;padding:2px 8px;font-size:.88rem;margin-top:5px}.note{background:#fff7df;border-left:5px solid var(--yellow);padding:12px 15px;border-radius:9px;margin:14px auto;max-width:820px}.todo-list{max-width:760px;margin:auto}.todo-row{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px dashed #c8bdb0}.todo-row input{width:19px;height:19px;accent-color:#8cad78}.todo-row.done span{text-decoration:line-through;color:#a59a8f}.addrow{display:flex;gap:8px;margin:15px auto;max-width:760px}.addrow input{flex:1;min-width:0}.field{border:2px solid var(--ink);border-radius:10px;padding:9px;background:white}.btn{border:2px solid var(--ink);background:var(--yellow);border-radius:10px;padding:8px 14px;font-weight:800}.btn.secondary{background:white}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.summary .card{text-align:center}.summary strong{font-size:1.35rem;display:block}.ratebox{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px}.ratebox input{width:100px}.cardsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bank{border:2px solid var(--ink);border-radius:14px;background:white;padding:12px;text-align:center;cursor:pointer}.bank.selected{background:#fff2df;box-shadow:2px 2px 0 var(--ink)}.bank small{display:block;color:var(--muted)}.tag{display:inline-block;background:var(--green);border:1px solid var(--ink);border-radius:999px;padding:1px 7px;font-size:.75rem;margin-top:4px}.expense-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.expense-form label{font-size:.82rem;font-weight:700}.expense-form input,.expense-form select{width:100%;margin-top:4px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px;border-bottom:1px solid #ded4c8;text-align:left;white-space:nowrap}th{background:#fff7df}.progress{height:13px;background:#eee4d8;border:1px solid var(--ink);border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:var(--green)}.small{font-size:.86rem}.hidden{display:none!important}footer{text-align:center;color:var(--muted);padding:24px}
-@media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.grid,.hotelgrid{grid-template-columns:1fr}.dog{position:static;display:block;margin:8px auto 0;max-width:150px}.cardsgrid{grid-template-columns:repeat(2,1fr)}.expense-form{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:1fr}.event{grid-template-columns:72px 1fr}main{padding:18px 13px 50px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-
-/* V3 visual redesign */
-:root{--paper:#fffaf1;--ink:#493d35;--coral:#ef9d91;--yellow:#f4cf70;--blue:#a4cfe2;--green:#b5d49d;--muted:#817469;--white:#fffefa;--shadow:5px 5px 0 rgba(73,61,53,.14)}
-body{background-color:var(--paper);background-image:radial-gradient(#e8d9c5 0.7px,transparent .7px);background-size:18px 18px}
-.topbar{padding:12px max(4vw,18px);box-shadow:0 4px 0 rgba(73,61,53,.06);backdrop-filter:blur(12px)}
-.brand{font-size:1.15rem;letter-spacing:.04em}.nav{gap:8px}.nav button,.daytabs button{transition:transform .18s,box-shadow .18s;background:#fffefa}.nav button:hover,.daytabs button:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
-main{max-width:1180px;padding:32px 22px 80px}
-.hero{min-height:370px;padding:clamp(26px,5vw,64px);background:linear-gradient(115deg,#fff4e5 0%,#fff9ef 58%,#fce9e1 100%);box-shadow:7px 7px 0 var(--ink);border-radius:32px}
-.hero:after{content:"FUKUOKA 2027";position:absolute;right:25px;top:22px;font-size:.72rem;font-weight:900;letter-spacing:.22em;color:#b8a797}
-.hero h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.04em}.hero p{font-size:1.06rem}
-.dog{width:230px;right:7%;bottom:10%;filter:drop-shadow(4px 5px 0 rgba(73,61,53,.1))}
-.countdown{gap:12px}.countbox{border-radius:18px;min-width:90px;box-shadow:3px 3px 0 rgba(73,61,53,.12);padding:12px 16px}.countbox strong{font-size:1.9rem}
-.grid{gap:18px}.card{border-radius:24px;padding:22px;box-shadow:4px 4px 0 rgba(73,61,53,.12);transition:transform .2s}.card:hover{transform:translateY(-2px)}
-h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:8px 0 24px}h3{font-size:1.18rem}
-.pill{padding:4px 13px;background:#fff;border-width:2px}
-.daytabs{gap:10px;margin:22px 0 28px}.daytabs button{padding:10px 19px}
-.dayhead{padding:22px 12px 12px;background:#fffefa;border:2px solid var(--ink);border-radius:25px;box-shadow:4px 4px 0 rgba(73,61,53,.1);margin-bottom:24px}
-.dayhead h2{margin:8px 0 10px}.sticker{width:118px;height:102px}
-.timeline{max-width:900px;background:#fffefa;border:2px solid #e8ded1;border-radius:24px;padding:16px 25px;box-shadow:3px 3px 0 rgba(73,61,53,.08)}
-.event{grid-template-columns:100px 1fr;padding:16px 4px;border-bottom:1px dashed #dfd2c4}.event:last-child{border-bottom:0}.event time{font-size:.95rem;background:#fff1d5;border-radius:10px;padding:4px 8px;text-align:center;height:max-content}
-.transport{border-radius:999px;padding:4px 11px}
-.note{max-width:900px;border:1.5px solid #e3c875;border-left:6px solid var(--yellow);border-radius:15px}
-.hotelmap{height:170px;border:2px dashed #c8b9a7;border-radius:18px}
-.cardsgrid{gap:13px}.bank{border-radius:18px;padding:16px 10px;box-shadow:2px 2px 0 rgba(73,61,53,.1);transition:.18s}.bank:hover{transform:translateY(-2px)}.bank.selected{background:#fff0d3;box-shadow:4px 4px 0 var(--ink)}
-#cardDetail{border-radius:24px;padding:22px}.expense-form{gap:12px}.field{border-radius:12px;border-color:#b9aa9b;background:#fffefa}
-.btn{border-radius:999px;padding:9px 17px;box-shadow:2px 2px 0 rgba(73,61,53,.14)}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}
-.summary .card{border-radius:20px}.progress{height:16px}
-.todo-list.card{max-width:850px;margin:auto}.todo-row{padding:13px 10px}
-footer{font-size:.9rem;padding:35px 20px}
-@media(max-width:760px){main{padding:20px 13px 55px}.hero{min-height:0;padding:28px 23px 20px}.hero:after{display:none}.dog{width:150px;margin:12px auto 0}.hero h1{font-size:2.45rem}.nav{gap:6px}.nav button{font-size:.82rem;padding:6px 10px}.timeline{padding:10px 14px}.event{grid-template-columns:75px 1fr;gap:10px;padding:13px 0}.event time{font-size:.82rem}.cardsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank{font-size:.9rem}.expense-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-</style><style>
-.expense-form{display:none!important}.expense-toolbar{display:flex;justify-content:flex-end;margin:12px 0 16px}.add-expense-main{border:0;border-radius:14px;background:#c95343;color:white;padding:13px 22px;font-weight:900;font-size:1.05rem;box-shadow:3px 3px 0 var(--ink)}
-.sheet-backdrop{display:none;position:fixed;inset:0;background:#261f1a7a;z-index:80;align-items:flex-end;justify-content:center}.sheet-backdrop.open{display:flex}.expense-sheet{width:min(100%,760px);max-height:92dvh;overflow:auto;background:#fffefa;border-radius:28px 28px 0 0;padding:22px 20px max(24px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0002}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet-head h3{font-size:1.55rem;margin:0}.sheet-close{border:0;background:transparent;font-size:2rem;color:#81766c}.sheet-field{margin:14px 0}.sheet-field>label,.sheet-label{display:block;font-weight:850;margin-bottom:7px}.sheet-input{width:100%;border:2px solid #e7dac4;border-radius:14px;background:#f5ecdc;padding:13px 14px;font-size:1rem;min-width:0}.sheet-hint{color:#81766c;font-size:.88rem;margin:6px 2px 0}
-.category-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.category-pick{border:2px solid #e7dac4;background:#f8f2e7;border-radius:18px;padding:11px 3px;font-weight:800;min-height:78px}.category-pick.active,.currency-pick.active{background:#c95343;color:white;border-color:#c95343}.category-pick span{display:block;font-size:1.4rem;margin-bottom:2px}
-.currency-picks,.sheet-two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}.currency-pick{border:2px solid #e7dac4;background:#f8f2e7;border-radius:16px;padding:13px;font-weight:900}.quick-picks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quick-pick{border:2px solid #e7dac4;border-radius:999px;padding:7px 14px;background:white;font-weight:750}.sheet-actions{display:flex;gap:10px;margin-top:20px}.sheet-actions button{flex:1;padding:14px;border-radius:14px;font-weight:900}.sheet-save{background:#c95343;color:white;border:2px solid #c95343}.sheet-cancel{background:white;border:2px solid #e7dac4}
-@media(max-width:430px){.expense-sheet{padding:18px 15px max(22px,env(safe-area-inset-bottom))}.category-picks{gap:5px}.category-pick{font-size:.86rem;padding:9px 1px}}
-</style>
-</head>
-<body>
-<header class="topbar">
-  <div class="brand">🍡 福岡 2027</div>
-  <nav class="nav" aria-label="主選單">
-    <button class="active" data-view="home">福岡旅遊</button><button data-view="flight">航班</button><button data-view="hotel">住宿</button><button data-view="itinerary">行程總覽</button><button data-view="todo">待辦清單</button><button data-view="expense">花費計算</button>
-  </nav>
-</header>
+:root{--paper:#f7f2e8;--card:#fffdf8;--ink:#393b32;--muted:#7e7b6e;--line:#ded7c8;--coral:#e98f7c;--yellow:#efc96d;--blue:#9fc8d7;--green:#a9c39b;--shadow:0 10px 30px #51463212}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft JhengHei",Arial,sans-serif;line-height:1.65}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:225px;padding:28px 18px;background:#ede6d8;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}.logo{font-size:20px;font-weight:900;line-height:1.3}.logo small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;margin-top:6px}.side nav{display:grid;gap:8px;margin-top:42px}.navbtn{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:14px;color:#68665c;font-weight:700}.navbtn.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}.sidefoot{margin-top:auto;font-size:12px;color:var(--muted)}main{margin-left:225px;max-width:1200px;padding:38px clamp(20px,4vw,58px) 80px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:800}.pagehead{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px;gap:14px}.pagehead h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:5px 0 0}.hero{position:relative;overflow:hidden;background:#e9e4d5;border-radius:30px;padding:clamp(26px,5vw,58px);min-height:320px;display:flex;align-items:center;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:#d6e1ce;right:7%;top:25px;opacity:.8}.hero-copy{position:relative;z-index:1;max-width:570px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.12;margin:12px 0}.hero p{color:#68665c;max-width:440px}.hero-art{position:absolute;right:9%;bottom:0;width:290px;height:270px;z-index:2}.sun{position:absolute;right:20px;top:10px;width:75px;height:75px;border-radius:50%;background:var(--yellow)}.hill{position:absolute;bottom:-70px;width:300px;height:190px;border-radius:50% 50% 0 0;background:#9eb894}.hill.two{right:-100px;bottom:-100px;background:#b7c9a8}.dog{position:absolute;bottom:15px;left:75px;font-size:92px;filter:grayscale(1);transform:scaleX(-1)}.plane{position:absolute;right:28px;top:94px;font-size:42px;transform:rotate(-12deg)}.countrow{display:flex;gap:9px;margin-top:22px}.count{background:#fffdf2;border-radius:14px;padding:9px 14px;min-width:68px;text-align:center}.count b{display:block;font-size:24px;line-height:1.2}.count span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:21px;box-shadow:var(--shadow)}.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}.span12{grid-column:span 12}.card h3{margin:0 0 8px;font-size:17px}.big{font-size:24px;font-weight:900}.muted{color:var(--muted)}.small{font-size:12px}.pill{display:inline-block;border-radius:30px;padding:4px 10px;background:#f4ead2;font-size:11px;font-weight:800}.accent-coral{background:#f7e2dc}.accent-blue{background:#e2eff2}.accent-green{background:#e6eddf}.accent-yellow{background:#f8efd7}.flightline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.flightline strong{font-size:25px}.flightline .route{flex:1;text-align:center;color:var(--muted);font-size:12px}.hotelrow{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}.hotelicon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#e7eee3;font-size:24px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 2px 15px}.tab{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:9px 17px;white-space:nowrap;font-weight:800}.tab.active{background:var(--ink);color:white}.daypanel{display:none}.daypanel.active{display:block}.daybanner{padding:23px;border-radius:22px;background:#e9e4d5;margin-bottom:18px}.daybanner h2{margin:0;font-size:25px}.timeline{position:relative;padding-left:28px}.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:#d7cdbb}.stop{position:relative;padding:0 0 22px 15px}.stop:before{content:"";position:absolute;left:-25px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--coral);border:3px solid var(--paper)}.stop time{font-size:12px;font-weight:900;color:#ad725f}.stop h3{margin:2px 0;font-size:17px}.stop p{margin:0;color:var(--muted);font-size:13px}.tag{font-size:11px;background:#edf0e6;border-radius:6px;padding:2px 7px;margin-left:5px}.todo-wrap{max-width:780px}.todo-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #eee8dc}.todo-row input{width:18px;height:18px;accent-color:#7f9d73}.todo-row.done span{text-decoration:line-through;color:#aaa}.todo-row span{flex:1}.addline{display:flex;gap:8px;margin-top:18px}.field{min-width:0;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px}.btn{border:0;border-radius:12px;background:var(--ink);color:white;padding:11px 18px;font-weight:800;white-space:nowrap}.btn.light{background:#eee8dc;color:var(--ink)}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.sumcard{padding:17px;border-radius:18px;background:#fffdf8;border:1px solid var(--line)}.sumcard span{display:block;font-size:12px;color:var(--muted)}.sumcard b{font-size:23px}.record{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 2px;border-bottom:1px solid #eee8dc}.record b{display:block}.record small{color:var(--muted)}.record strong{white-space:nowrap}.progress{height:8px;background:#eee9df;border-radius:10px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--green)}.modal{display:none;position:fixed;inset:0;background:#25251dcc;z-index:20;padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}.dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:24px;padding:23px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{font-size:12px;font-weight:800;display:grid;gap:5px}.formgrid .wide{grid-column:1/-1}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.close{border:0;background:#eee8dc;border-radius:50%;width:34px;height:34px;font-size:20px}.notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 18px;border-radius:30px;z-index:40;display:none}.notice.show{display:block}.mobilebar{display:none}
+@media(max-width:800px){.side{position:fixed;inset:auto 0 0;width:100%;height:auto;padding:7px 6px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);background:#f7f2eefa}.logo,.sidefoot{display:none}.side nav{display:flex;justify-content:space-around;gap:2px;margin:0}.navbtn{padding:8px 5px;font-size:11px;text-align:center;flex:1}.navbtn .ico{display:block;font-size:18px}.navbtn .txt{display:block}main{margin:0;padding:20px 15px 110px}.hero{min-height:390px;align-items:flex-start}.hero-copy{max-width:100%}.hero-art{right:0;width:210px;height:190px;opacity:.95}.dog{font-size:70px;left:45px}.hill{width:220px;height:130px}.sun{width:55px;height:55px}.plane{font-size:30px}.span6,.span4,.span8{grid-column:span 12}.summary{grid-template-columns:1fr}.sumcard{display:flex;justify-content:space-between;align-items:center}.pagehead{align-items:start}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+</style></head><body><div class="app">
+<aside class="side"><div class="logo">福岡散步日記<small>FUKUOKA · 2027</small></div><nav>
+<button class="navbtn active" data-view="home"><span class="ico">🏡</span><span class="txt">旅程首頁</span></button>
+<button class="navbtn" data-view="flight"><span class="ico">✈️</span><span class="txt">航班住宿</span></button>
+<button class="navbtn" data-view="itinerary"><span class="ico">🗺️</span><span class="txt">每日行程</span></button>
+<button class="navbtn" data-view="todo"><span class="ico">🧺</span><span class="txt">代辦清單</span></button>
+<button class="navbtn" data-view="expense"><span class="ico">💳</span><span class="txt">花費紀錄</span></button>
+</nav><div class="sidefoot">一段慢慢散步的九州旅程<br>2027.03.20 — 03.24</div></aside>
 <main>
 <section id="home" class="view active">
- <div class="hero">
-  <div class="eyebrow">JAPAN TRAVEL NOTEBOOK · 2027</div>
-  <h1>福岡 5天4夜<br>自由行行程表</h1>
-  <p>把喜歡的風景、好吃的料理和散步時光，收進一本小小的旅行繪本。</p>
-  <span class="pill">2027.03.20 — 03.24</span>
-  <div class="countdown" id="countdown"><div class="countbox"><strong>--</strong>天</div><div class="countbox"><strong>--</strong>時</div><div class="countbox"><strong>--</strong>分</div></div>
-  <svg class="dog" viewBox="0 0 220 150" role="img" aria-label="奔跑的黑色台灣犬插畫">
-   <g stroke="#51463e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M48 83 Q35 61 51 43 L70 57 Q92 38 127 52 Q150 61 158 84 L145 105 Q104 121 66 105Z" fill="#282727"/>
-    <path d="M51 46 L43 17 Q64 23 73 55Z" fill="#282727"/><path d="M126 51 L147 25 Q157 48 151 67Z" fill="#282727"/>
-    <path d="M151 77 Q181 69 183 49 Q202 66 183 91 Q169 103 150 98" fill="none"/>
-    <path d="M72 105 L67 132 M91 111 L91 135 M133 107 L142 131 M151 98 L166 125" fill="none"/>
-    <path d="M155 79 Q174 83 183 77" fill="none"/><circle cx="145" cy="72" r="3" fill="#fff"/>
-    <path d="M84 59 Q111 75 145 61" fill="none" stroke="#f2a497" stroke-width="9"/>
-    <path d="M92 63 L88 78 L99 76" fill="#f2a497"/>
-   </g>
-   <path d="M15 99 Q30 89 37 98 M10 111 Q26 104 34 111" fill="none" stroke="#b9daa5" stroke-width="4" stroke-linecap="round"/>
-  </svg>
- </div>
- <div class="grid" style="margin-top:20px">
-  <div class="card yellow"><h3>✈️ 旅程日期</h3><strong>3/20（六）— 3/24（三）</strong><p class="muted small">星宇航空來回，福岡進出。</p></div>
-  <div class="card blue"><h3>💴 日幣參考匯率</h3><div class="ratebox">1 JPY = <input class="field" id="homeRate" type="number" min="0" step=".0001" value="0.2065"> TWD</div><p class="muted small center">可在花費計算頁修改，兩處同步。</p></div>
- </div>
+<div class="hero"><div class="hero-copy"><div class="eyebrow">MY LITTLE TRAVEL JOURNAL · KYUSHU</div><h1>福岡，<br>我們要出發了。</h1><p>把想去的地方、想吃的美食和沿途風景，一頁一頁收進旅行日記。</p><span class="pill">2027.03.20 — 03.24｜5天4夜</span><div class="countrow" id="countdown"><div class="count"><b>—</b><span>天</span></div></div></div><div class="hero-art"><div class="sun"></div><div class="plane">✈</div><div class="hill"></div><div class="hill two"></div><div class="dog">🐕</div></div></div>
+<div class="grid"><div class="card span6"><div class="eyebrow">OUTBOUND · 03.20</div><h3>去程｜星宇航空 JX840</h3><div class="flightline"><div><strong>14:45</strong><div class="small muted">桃園 TPE</div></div><div class="route">✈ ──────── →</div><div><strong>18:00</strong><div class="small muted">福岡 FUK</div></div></div></div>
+<div class="card span6"><div class="eyebrow">RETURN · 03.24</div><h3>回程｜星宇航空 JX841</h3><div class="flightline"><div><strong>19:10</strong><div class="small muted">福岡 FUK</div></div><div class="route">✈ ──────── →</div><div><strong>20:50</strong><div class="small muted">桃園 TPE</div></div></div></div>
+<div class="card span6"><span class="pill accent-coral">STAY 01 · 2晚</span><h3 style="margin-top:10px">Solaria Hotel</h3><div class="muted small">3/20 — 3/22｜天神</div><p class="small">抵達後搭乘機場巴士／地鐵前往天神，辦理入住。</p></div>
+<div class="card span6"><span class="pill accent-blue">STAY 02 · 2晚</span><h3 style="margin-top:10px">博多運河城華盛頓酒店</h3><div class="muted small">3/22 — 3/24｜博多</div><p class="small">後兩晚以博多為據點，方便購物及前往機場。</p></div>
+<div class="card span12"><div class="eyebrow">TRIP NOTES</div><h3>這趟旅行的小提醒</h3><p class="muted small">門司港、小倉城與太宰府等交通班次，出發前請再核對 2027 年官方時刻表。花費資料保存在目前瀏覽器的本機儲存空間。</p></div></div></section>
+<section id="flight" class="view"><div class="pagehead"><div><div class="eyebrow">FLIGHT & STAY</div><h1>航班與住宿</h1></div><span class="pill">5天4夜</span></div>
+<div class="grid"><div class="card span6"><span class="pill accent-yellow">OUTBOUND</span><h3 style="margin-top:12px">星宇航空 JX840</h3><div class="flightline"><div><strong>14:45</strong><div class="small muted">桃園 TPE</div></div><div class="route">飛行 →</div><div><strong>18:00</strong><div class="small muted">福岡 FUK</div></div></div><p class="small muted">2027/03/20（六）</p></div>
+<div class="card span6"><span class="pill accent-blue">RETURN</span><h3 style="margin-top:12px">星宇航空 JX841</h3><div class="flightline"><div><strong>19:10</strong><div class="small muted">福岡 FUK</div></div><div class="route">飛行 →</div><div><strong>20:50</strong><div class="small muted">桃園 TPE</div></div></div><p class="small muted">2027/03/24（三）</p></div>
+<div class="card span6"><span class="pill accent-coral">03/20 — 03/22</span><h3 style="margin-top:12px">Solaria Hotel</h3><p class="muted small">福岡・天神｜入住 2 晚</p><p>第一、二晚住宿。抵達福岡機場後，搭乘機場巴士或地鐵前往天神。</p></div>
+<div class="card span6"><span class="pill accent-green">03/22 — 03/24</span><h3 style="margin-top:12px">博多運河城華盛頓酒店</h3><p class="muted small">福岡・博多｜入住 2 晚</p><p>第三、四晚住宿。以博多作為後半段旅程的交通中心。</p></div></div></section>
+<section id="itinerary" class="view"><div class="pagehead"><div><div class="eyebrow">FIVE DAYS IN FUKUOKA</div><h1>每日散步路線</h1></div></div><div class="tabs" id="dayTabs"><button class="tab active" data-day="1">DAY 1</button><button class="tab" data-day="2">DAY 2</button><button class="tab" data-day="3">DAY 3</button><button class="tab" data-day="4">DAY 4</button><button class="tab" data-day="5">DAY 5</button></div>
+<div class="daypanel active" id="day1"><div class="daybanner"><div class="eyebrow">03.20 SATURDAY</div><h2>抵達福岡 & 天神初見面</h2><p class="muted small">先安頓行李，再慢慢開始旅行。</p></div><div class="card timeline">
+<div class="stop"><time>14:45</time><h3>星宇航空 JX840 起飛</h3><p>桃園出發，前往福岡。</p></div><div class="stop"><time>18:00</time><h3>抵達福岡機場</h3><p>入境、領取行李。</p></div><div class="stop"><time>約 19:00</time><h3>前往天神 & 入住 Solaria Hotel</h3><p>機場巴士或地鐵，車程約 30 分鐘。</p></div><div class="stop"><time>晚餐</time><h3>竹乃屋（索拉利亞）／麵屋兼虎（天神本店）</h3><p>依抵達及入住時間彈性選擇。</p></div></div></div>
+<div class="daypanel" id="day2"><div class="daybanner"><div class="eyebrow">03.21 SUNDAY</div><h2>門司港 & 小倉城</h2><p class="muted small">港口風景、歷史城跡與海峽散步。</p></div><div class="card timeline">
+<div class="stop"><time>09:15</time><h3>博多 → 小倉｜山陽新幹線</h3><p>依規劃搭乘新幹線前往小倉，班次出發前再次確認。</p></div><div class="stop"><time>上午</time><h3>小倉城 & 八坂神社</h3><p>小倉城周邊散步、參觀八坂神社。</p></div><div class="stop"><time>下午</time><h3>門司港 & 唐戶市場</h3><p>搭乘鹿兒島本線前往門司港；唐戶市場船班需另行核對。</p></div><div class="stop"><time>17:13／17:26 候選</time><h3>門司港 → 博多</h3><p>鹿兒島本線＋山陽新幹線；回程以當日銜接班次為準。</p></div><div class="stop"><time>晚餐／20:00</time><h3>晚餐 & Don Quijote 藥妝採買</h3><p>水炊鍋濵田屋或華味鳥；晚餐時間彈性安排。</p></div></div></div>
+<div class="daypanel" id="day3"><div class="daybanner"><div class="eyebrow">03.22 MONDAY</div><h2>太宰府 & 竈門神社</h2><p class="muted small">參拜、散策與特色小吃。</p></div><div class="card timeline">
+<div class="stop"><time>上午</time><h3>天神 → 太宰府</h3><p>搭乘西鐵大牟田線，於指定車站轉乘太宰府線；出發時間待核對。</p></div><div class="stop"><time>上午</time><h3>太宰府天滿宮</h3><p>參拜與表參道散步。</p></div><div class="stop"><time>下午</time><h3>竈門神社</h3><p>由太宰府前往竈門神社，交通方式與班距出發前確認。</p></div><div class="stop"><time>晚間</time><h3>移動至博多 & 入住新飯店</h3><p>更換住宿至博多運河城華盛頓酒店，晚餐燒肉可彈性安排。</p></div></div></div>
+<div class="daypanel" id="day4"><div class="daybanner"><div class="eyebrow">03.23 TUESDAY</div><h2>神社巡禮 & 福岡城市風景</h2><p class="muted small">保留彈性，依當日體力調整。</p></div><div class="card timeline">
+<div class="stop"><time>上午</time><h3>神社巡禮</h3><p>依原規劃安排市區神社景點。</p></div><div class="stop"><time>下午</time><h3>福岡塔 & 周邊散策</h3><p>欣賞海濱與城市景色。</p></div><div class="stop"><time>晚間</time><h3>博多自由活動</h3><p>返回博多用餐、休息或購物。</p></div></div></div>
+<div class="daypanel" id="day5"><div class="daybanner"><div class="eyebrow">03.24 WEDNESDAY</div><h2>最後採買 & 平安回家</h2><p class="muted small">退房後寄放行李，留意前往機場時間。</p></div><div class="card timeline">
+<div class="stop"><time>09:00</time><h3>博多運河城</h3><p>退房後先前往運河城；出發時間欄位依你的指定。</p></div><div class="stop"><time>11:00</time><h3>博多 → 大濠公園</h3><p>地鐵移動，車站標示：博多－大濠公園。</p></div><div class="stop"><time>12:00</time><h3>午餐</h3><p>大濠公園周邊用餐。</p></div><div class="stop"><time>14:30</time><h3>the full full 天神店</h3><p>購買明太子麵包。</p></div><div class="stop"><time>傍晚</time><h3>前往福岡機場</h3><p>預留交通、退稅與報到時間。</p></div><div class="stop"><time>19:10</time><h3>星宇航空 JX841 起飛</h3><p>福岡返回桃園，20:50 抵達。</p></div></div></div></section>
+<section id="todo" class="view"><div class="pagehead"><div><div class="eyebrow">BEFORE DEPARTURE</div><h1>旅行代辦清單</h1><p class="muted">新增項目會接在清單最下方，勾選與新增內容會保存在這台裝置。</p></div></div><div class="card todo-wrap"><div id="todoList"></div><div class="addline"><input id="todoInput" class="field" placeholder="例如：預約餐廳、購買交通票券"><button class="btn" id="addTodo">＋ 新增項目</button></div></div></section>
+<section id="expense" class="view"><div class="pagehead"><div><div class="eyebrow">TRAVEL BUDGET</div><h1>信用卡花費紀錄</h1><p class="muted">逐筆記帳，查看各卡額度與預估回饋。</p></div><button class="btn" id="openExpense">＋ 新增消費</button></div>
+<div class="toolbar"><label class="small">日圓匯率 <input id="rate" class="field" type="number" min="0" step=".0001" value="0.2065" style="width:110px;display:inline-block"></label><button class="btn light" id="saveRate">更新匯率</button><span class="muted small" id="storageStatus">資料儲存在本機瀏覽器</span></div>
+<div class="summary"><div class="sumcard"><span>日幣消費總額</span><b id="sumJPY">¥0</b></div><div class="sumcard"><span>折合新台幣</span><b id="sumTWD">NT$0</b></div><div class="sumcard"><span>預估淨回饋</span><b id="sumReward">NT$0</b></div></div>
+<div class="grid" id="bankGrid"></div>
+<div class="card" style="margin-top:16px"><h3>所有消費明細</h3><div id="allRecords"><p class="muted small">目前還沒有消費紀錄。</p></div></div>
 </section>
-<section id="flight" class="view">
- <h2>✈️ 航班資訊</h2><div class="grid">
-  <article class="card coral center"><span class="pill">去程 · 3/20（六）</span><h3>星宇航空 JX840</h3><div class="route"><div><b>TPE</b><div class="muted small">桃園</div></div><div class="line"></div><div><b>FUK</b><div class="muted small">福岡</div></div></div><div class="flighttime">14:45 → 18:00</div></article>
-  <article class="card blue center"><span class="pill">回程 · 3/24（三）</span><h3>星宇航空 JX841</h3><div class="route"><div><b>FUK</b><div class="muted small">福岡</div></div><div class="line"></div><div><b>TPE</b><div class="muted small">桃園</div></div></div><div class="flighttime">19:10 → 20:50</div></article>
- </div><p class="note">航班時間以機票／航空公司最新通知為準。建議出發前再次確認航廈與報到時間。</p>
-</section>
-<section id="hotel" class="view">
- <h2>🏡 住宿安排</h2><div class="hotelgrid">
-  <article class="card coral"><span class="pill">3/20 — 3/22 · 2晚</span><h3>Solaria Hotel</h3><p>天神區住宿</p><div class="hotelmap">天神區域示意<br><small>非精確導航地圖</small></div></article>
-  <article class="card green"><span class="pill">3/22 — 3/24 · 2晚</span><h3>博多運河城華盛頓酒店</h3><p>博多／運河城周邊住宿</p><div class="hotelmap">博多運河城區域示意<br><small>非精確導航地圖</small></div></article>
- </div><p class="note">地址請以訂房確認信為準；此頁不使用未核實的地址或地圖座標。</p>
-</section>
-<section id="itinerary" class="view">
- <h2>🗓️ 每日行程</h2><div class="daytabs" id="daytabs"><button class="active" data-day="1">DAY 1</button><button data-day="2">DAY 2</button><button data-day="3">DAY 3</button><button data-day="4">DAY 4</button><button data-day="5">DAY 5</button></div>
- <div class="daypanel active" id="day1"><div class="dayhead"><div class="date">3/20（六）</div><h2>抵達福岡 & 天神</h2><div class="dayart"><svg class="sticker" viewBox="0 0 120 100"><g stroke="#51463e" stroke-width="3" stroke-linejoin="round"><path d="M8 48 L59 24 L111 48 L59 72Z" fill="#a8d3e6"/><path d="M8 48 V78 L59 96 V72Z" fill="#f6d27a"/><path d="M111 48 V78 L59 96 V72Z" fill="#f2a497"/><path d="M44 53 L59 40 L74 53 L59 66Z" fill="#fffcf6"/></g></svg><svg class="sticker" viewBox="0 0 120 100"><g stroke="#51463e" stroke-width="3"><rect x="25" y="32" width="70" height="58" rx="8" fill="#f2a497"/><path d="M45 32 V20 Q60 8 75 20 V32" fill="none"/><path d="M25 52 H95" fill="none"/><circle cx="60" cy="63" r="4" fill="#f6d27a"/></g></svg></div></div>
-  <div class="timeline">
-   <div class="event"><time>18:00</time><div><strong>抵達福岡機場</strong>入境、領取行李。</div></div>
-   <div class="event"><time>約 18:30</time><div><strong>前往天神</strong><span class="transport">機場巴士／地鐵｜約 30 分鐘（依搭乘方式及等車時間）</span></div></div>
-   <div class="event"><time>晚上</time><div><strong>入住 Solaria Hotel</strong>整理行李、稍作休息。</div></div>
-   <div class="event"><time>晚餐</time><div><strong>竹乃屋（索拉利亞）或 麵屋兼虎（天神本店）</strong>依抵達狀況擇一。</div></div>
-  </div></div>
- <div class="daypanel" id="day2"><div class="dayhead"><div class="date">3/21（日）</div><h2>小倉城 & 門司港 & 唐戶市場</h2><div class="dayart"><svg class="sticker" viewBox="0 0 120 100"><g stroke="#51463e" stroke-width="3" stroke-linejoin="round"><path d="M14 44 L60 12 L106 44Z" fill="#f2a497"/><path d="M23 44 H97 V89 H23Z" fill="#fffefa"/><path d="M36 44 V89 M60 44 V89 M84 44 V89" stroke="#51463e"/><path d="M8 43 H112" stroke="#51463e"/></g></svg><svg class="sticker" viewBox="0 0 120 100"><g stroke="#51463e" stroke-width="3"><path d="M10 72 Q60 62 110 72 V90 H10Z" fill="#a8d3e6"/><path d="M25 70 V30 H95 V70" fill="#f6d27a"/><path d="M18 30 H102 L90 18 H30Z" fill="#f2a497"/><path d="M60 30 V70" /></g></svg></div></div>
-  <div class="timeline">
-   <div class="event"><time>09:15</time><div><strong>博多站出發 → 小倉站</strong><span class="transport">JR 山陽新幹線｜車程約 15 分鐘；此為你查到的出發時間，抵達時間待核班次</span></div></div>
-   <div class="event"><time>約 09:35</time><div><strong>步行前往小倉城</strong>預留出站及步行時間。</div></div>
-   <div class="event"><time>09:50</time><div><strong>小倉城參觀</strong></div></div>
-   <div class="event"><time>10:50</time><div><strong>小倉城庭園</strong></div></div>
-   <div class="event"><time>11:20</time><div><strong>小倉八坂神社</strong></div></div>
-   <div class="event"><time>12:00</time><div><strong>小倉站 → 門司港站</strong><span class="transport">JR 鹿兒島本線｜約 13–15 分鐘</span></div></div>
-   <div class="event"><time>12:30</time><div><strong>門司港午餐</strong>燒咖哩。</div></div>
-   <div class="event"><time>13:30</time><div><strong>門司港懷舊區散步</strong></div></div>
-   <div class="event"><time>14:15</time><div><strong>門司港 → 唐戶</strong><span class="transport">關門汽船｜航程約 5 分鐘，另預留候船時間</span></div></div>
-   <div class="event"><time>14:30</time><div><strong>唐戶市場逛街、吃點心</strong>市場營業日及營業時間需出發前確認。</div></div>
-   <div class="event"><time>17:13／17:26</time><div><strong>門司港站出發 → 小倉站</strong><span class="transport">JR 鹿兒島本線｜兩個候選出發時間</span></div></div>
-   <div class="event"><time>轉乘</time><div><strong>小倉站 → 博多站</strong><span class="transport">JR 山陽新幹線｜依抵達小倉時間銜接；班次待核</span></div></div>
-   <div class="event"><time>晚間</time><div><strong>水炊鍋晚餐</strong>濵田屋或華味鳥；時間依回程班次彈性安排。</div></div>
-   <div class="event"><time>20:00</time><div><strong>堂吉訶德 & 藥妝店採買</strong>若晚餐時間延後則彈性調整。</div></div>
-  </div><p class="note">去回程交通均按「JR 鹿兒島本線＋JR 山陽新幹線」規劃。17:13、17:26 為門司港站出發候選時間；小倉轉乘班次與實際抵達時間尚待 2027 年時刻表確認。</p></div>
- <div class="daypanel" id="day3"><div class="dayhead"><div class="date">3/22（一）</div><h2>太宰府天滿宮 & 竈門神社</h2><div class="dayart"><svg class="sticker" viewBox="0 0 120 100"><g stroke="#51463e" stroke-width="3"><path d="M15 42 H105 L95 25 H25Z" fill="#f2a497"/><path d="M25 42 V84 H95 V42" fill="#f6d27a"/><path d="M48 42 V84 M72 42 V84" fill="none"/><path d="M10 86 H110" /></g></svg><svg class="sticker" viewBox="0 0 120 100"><path d="M18 68 Q60 5 102 68 Q60 92 18 68Z" fill="#f2a497" stroke="#51463e" stroke-width="3"/><path d="M60 70 V92 M42 86 Q60 78 78 86" stroke="#51463e" stroke-width="3" fill="none"/></svg></div></div>
-  <div class="timeline">
-   <div class="event"><time>08:00</time><div><strong>DACOMECCA 早餐</strong></div></div>
-   <div class="event"><time>09:10</time><div><strong>西鐵福岡（天神）站 → 西鐵二日市站</strong><span class="transport">西鐵天神大牟田線｜約 25–30 分鐘，依班次</span></div></div>
-   <div class="event"><time>轉乘</time><div><strong>西鐵二日市站 → 太宰府站</strong><span class="transport">西鐵太宰府線｜約 6–8 分鐘，另預留轉乘</span></div></div>
-   <div class="event"><time>約 10:00</time><div><strong>太宰府天滿宮參拜</strong></div></div>
-   <div class="event"><time>11:00</time><div><strong>前往竈門神社</strong><span class="transport">巴士／計程車｜依當日接駁班次與候車狀況</span></div></div>
-   <div class="event"><time>12:00</time><div><strong>一蘭拉麵 太宰府參道店</strong></div></div>
-   <div class="event"><time>14:00</time><div><strong>太宰府 → 天神</strong><span class="transport">西鐵太宰府線＋西鐵天神大牟田線｜約 35–45 分鐘，含轉乘預留</span></div></div>
-   <div class="event"><time>14:45</time><div><strong>天神地下街購物</strong></div></div>
-   <div class="event"><time>15:30</time><div><strong>Mina 天神</strong></div></div>
-   <div class="event"><time>17:00</time><div><strong>移動至博多運河城華盛頓酒店、辦理入住</strong></div></div>
-   <div class="event"><time>19:00</time><div><strong>肉屋肉一 博多店晚餐</strong></div></div>
-  </div><p class="note">西鐵搭乘時間為規劃用估值，實際出發班次、轉乘及竈門神社接駁需以當日公告為準。</p></div>
- <div class="daypanel" id="day4"><div class="dayhead"><div class="date">3/23（二）</div><h2>神社巡禮 & 福岡塔</h2><div class="dayart"><svg class="sticker" viewBox="0 0 120 100"><g stroke="#51463e" stroke-width="3"><path d="M15 42 H105 L95 25 H25Z" fill="#f2a497"/><path d="M25 42 V85 H95 V42" fill="#f6d27a"/><path d="M10 86 H110" fill="none"/><path d="M60 42 V85" fill="none"/></g></svg><svg class="sticker" viewBox="0 0 120 100"><path d="M58 8 L43 90 H77Z" fill="#a8d3e6" stroke="#51463e" stroke-width="3"/><path d="M50 40 H70 M47 58 H73 M44 77 H76" stroke="#51463e" stroke-width="3"/><path d="M35 90 H85" stroke="#51463e" stroke-width="4"/></svg></div></div>
-  <div class="timeline">
-   <div class="event"><time>08:30</time><div><strong>Fuk Coffee</strong>早餐／咖啡。</div></div>
-   <div class="event"><time>09:30</time><div><strong>櫛田神社</strong></div></div>
-   <div class="event"><time>10:30</time><div><strong>十日惠比須神社</strong></div></div>
-   <div class="event"><time>11:30</time><div><strong>午餐</strong>天麩羅処ひらお（天神アクロス福岡店）或 とんかつ わか葉。</div></div>
-   <div class="event"><time>下午</time><div><strong>市區自由活動／返回飯店休息</strong>大濠公園與舞鶴公園賞櫻已移至 DAY 5。</div></div>
-   <div class="event"><time>15:30</time><div><strong>鳥飼八幡宮</strong>依當天交通與體力調整。</div></div>
-   <div class="event"><time>17:00</time><div><strong>福岡塔</strong>欣賞夕陽與夜景。</div></div>
-  </div></div>
- <div class="daypanel" id="day5"><div class="dayhead"><div class="date">3/24（三）</div><h2>博多 & 大濠公園 & 天神</h2><div class="dayart"><svg class="sticker" viewBox="0 0 120 100"><g stroke="#51463e" stroke-width="3"><rect x="25" y="35" width="70" height="55" rx="7" fill="#f6d27a"/><path d="M43 35 V22 Q60 10 77 22 V35" fill="none"/><path d="M25 55 H95" fill="none"/></g></svg><svg class="sticker" viewBox="0 0 120 100"><path d="M15 80 Q60 65 105 80" fill="none" stroke="#a8d3e6" stroke-width="9"/><path d="M25 65 Q60 45 95 65" fill="none" stroke="#b9daa5" stroke-width="12"/><g fill="#f2a497" stroke="#51463e" stroke-width="2"><circle cx="35" cy="32" r="10"/><circle cx="58" cy="22" r="11"/><circle cx="82" cy="34" r="10"/></g></svg></div></div>
-  <div class="timeline">
-   <div class="event"><time>09:00</time><div><strong>博多運河城購物</strong>早上先在運河城逛街。</div></div>
-   <div class="event"><time>10:30</time><div><strong>返回博多站、準備搭地鐵</strong></div></div>
-   <div class="event"><time>11:00</time><div><strong>博多站 → 大濠公園站</strong><span class="transport">福岡市地下鐵機場線｜約 10 分鐘車程，另預留進出站時間</span></div></div>
-   <div class="event"><time>11:15</time><div><strong>大濠公園 & 舞鶴公園賞櫻</strong>依花況與現場停留時間彈性調整。</div></div>
-   <div class="event"><time>12:00</time><div><strong>利花苑 中洲明治通り店午餐</strong>燒肉套餐；需由公園移動至中洲，時間較緊，建議預留交通時間並視現場狀況調整賞櫻時間。</div></div>
-   <div class="event"><time>14:30</time><div><strong>full full 天神店</strong>購買明太子麵包。</div></div>
-   <div class="event"><time>16:00–16:30</time><div><strong>前往福岡機場</strong><span class="transport">地鐵機場線至福岡空港站＋航廈接駁巴士（如需）</span></div></div>
-   <div class="event"><time>19:10</time><div><strong>星宇航空 JX841 起飛</strong>福岡 → 桃園。</div></div>
-  </div><p class="note">DAY 5 交通節點依你的指定：11:00 從博多出發前往大濠公園；12:00 午餐；14:30 full full 天神店。這段行程較緊湊，請以當天交通及賞櫻停留狀況彈性調整。</p></div>
-</section>
-<section id="todo" class="view">
- <h2>🧺 旅行待辦清單</h2><div class="todo-list card">
-  <div id="todos"></div>
-  <div class="addrow"><input class="field" id="newTodo" placeholder="新增一項待辦…"><button class="btn" id="addTodo">新增</button></div>
-  <p class="muted small">待辦勾選狀態會儲存在目前瀏覽器的 localStorage。</p>
- </div>
-</section>
-<section id="expense" class="view">
- <h2>💳 花費計算</h2><div class="expense-toolbar"><button class="add-expense-main" id="openExpenseSheet" type="button">＋ 新增消費</button></div>
-<div class="sheet-backdrop" id="expenseSheet" aria-hidden="true"><section class="expense-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-<div class="sheet-head"><h3 id="sheetTitle">新增消費</h3><button class="sheet-close" id="closeExpenseSheet" type="button">×</button></div>
-<div class="sheet-field"><label for="sheetCard">付款方式</label><select class="sheet-input" id="sheetCard"><option value="union">聯邦吉鶴卡・超商滿百</option><option value="fubon">富邦 J 卡・滿千</option><option value="uniopen">中信 Uniopen 卡・優先刷</option><option value="linepay">中信 LinePay 卡</option><option value="dbs">星展 eco 卡</option><option value="cube">國泰 Cube 卡・交通</option><option value="richart">台新 Richart 卡・海外</option></select><p class="sheet-hint" id="sheetCardRule"></p></div>
-<div class="sheet-field" id="sheetQualificationWrap"><label for="sheetQualification">回饋資格／付款方式</label><select class="sheet-input" id="sheetQualification"></select><p class="sheet-hint" id="qualificationHint"></p></div>
-<div class="sheet-field"><span class="sheet-label">分類</span><div class="category-picks" id="sheetCategories"><button class="category-pick" data-category="住宿" type="button"><span>▦</span>住宿</button><button class="category-pick" data-category="交通" type="button"><span>♧</span>交通</button><button class="category-pick" data-category="飲食" type="button"><span>⚒</span>飲食</button><button class="category-pick" data-category="票券" type="button"><span>▤</span>票券</button><button class="category-pick active" data-category="其他" type="button"><span>♧</span>其他</button></div><p class="sheet-hint" id="categoryHint">「其他」含伴手禮、御守、御朱印。</p></div>
-<div class="sheet-field"><span class="sheet-label">幣別</span><div class="currency-picks"><button type="button" class="currency-pick active" data-currency="JPY">日幣 ¥</button><button type="button" class="currency-pick" data-currency="TWD">台幣 NT$</button></div><p class="sheet-hint">台幣＝行前預訂；日幣＝日本消費。</p></div>
-<div class="quick-picks"><button type="button" class="quick-pick" data-merchant="藥妝">藥妝</button><button type="button" class="quick-pick" data-merchant="唐吉訶德">唐吉訶德</button></div>
-<div class="sheet-field"><label for="sheetMerchant">店家</label><input class="sheet-input" id="sheetMerchant" placeholder="例：唐吉訶德"></div>
-<div class="sheet-two-col"><div class="sheet-field"><label for="sheetPre">未稅金額</label><input class="sheet-input" id="sheetPre" type="number" min="0" placeholder="500"></div><div class="sheet-field"><label for="sheetTaxRate">稅率</label><select class="sheet-input" id="sheetTaxRate"><option value="0.1">10%</option><option value="0.08">8%</option><option value="0">免稅／不加稅</option></select></div></div>
-<div class="sheet-two-col"><div class="sheet-field"><label for="sheetDate">行程日（可不選）</label><select class="sheet-input" id="sheetDate"><option value="">不指定</option><option value="2027-03-20">DAY 1・3/20</option><option value="2027-03-21">DAY 2・3/21</option><option value="2027-03-22">DAY 3・3/22</option><option value="2027-03-23">DAY 4・3/23</option><option value="2027-03-24">DAY 5・3/24</option></select></div><div class="sheet-field"><label for="sheetDesc">品項／備註</label><input class="sheet-input" id="sheetDesc" placeholder="可留空"></div></div>
-<p class="sheet-hint" id="sheetTotalPreview">含稅金額：¥0</p><div class="sheet-actions"><button class="sheet-cancel" id="cancelExpenseSheet" type="button">取消</button><button class="sheet-save" id="saveExpenseSheet" type="button">儲存消費</button></div></section></div>
- <div class="summary"><div class="card yellow"><span>刷卡總計（日幣）</span><strong id="sumJpy">¥0</strong></div><div class="card blue"><span>折合新台幣</span><strong id="sumTwd">NT$0</strong></div><div class="card green"><span>預估淨回饋</span><strong id="sumReward">NT$0</strong></div></div>
- <div class="ratebox"><b>日幣參考匯率</b> 1 JPY = <input class="field" id="expenseRate" type="number" min="0" step=".0001" value="0.2065"> TWD <button class="btn secondary" id="saveRate">更新匯率</button></div>
- <p class="muted small center">預估回饋會扣除海外交易手續費 1.5%；Richart 以海外「玩旅刷」最高 3.3% 試算，須先切換權益且符合資格。</p>
- <div class="cardsgrid" id="bankCards">
-  <button class="bank" data-bank="union"><b>聯邦吉鶴卡</b><small>基本 2.5%＋Apple Pay 1.5%＋超商 3%</small><span class="tag">超商滿百</span></button>
-  <button class="bank" data-bank="fubon"><b>富邦 J 卡</b><small>基本 3%＋登錄 3%</small><span class="tag">滿千</span></button>
-  <button class="bank" data-bank="uniopen"><b>中信 Uniopen 卡</b><small>基本 3%＋加碼 8%</small><span class="tag">優先刷</span></button>
-  <button class="bank" data-bank="linepay"><b>中信 LinePay 卡</b><small>基本 2.8%＋加碼 2.2%</small></button>
-  <button class="bank" data-bank="dbs"><b>星展 eco 卡</b><small>基本 1%＋加碼 4%</small></button>
-  <button class="bank" data-bank="cube"><b>國泰 Cube 卡</b><small>基本 3%｜逐筆 Suica</small><span class="tag">交通</span></button><button class="bank" data-bank="richart"><b>台新 Richart 卡</b><small>海外玩旅刷最高 3.3%</small><span class="tag">海外</span></button>
- </div>
- <div id="cardDetail" class="card hidden" style="margin-top:15px">
-  <h3 id="cardTitle">卡片紀錄</h3><p class="muted small" id="cardRule"></p>
-  <div id="capArea"></div>
-  <div class="expense-form">
-   <label>日期<input class="field" id="eDate" type="date"></label>
-   <label>店家<input class="field" id="eMerchant" placeholder="店家／Suica"></label>
-   <label>品項／備註<input class="field" id="eDesc" placeholder="消費內容"></label>
-   <label>未稅金額（日圓）<input class="field" id="ePre" type="number" min="0" placeholder="0"></label>
-   <label>稅率<select class="field" id="eTax"><option value="0.1">10%</option><option value="0.08">8%</option><option value="0">免稅／直接輸入含稅</option></select></label>
-   <label>稅額（日圓）<input class="field" id="eTaxAmt" type="number" min="0" placeholder="自動計算"></label>
-   <label>含稅總額（日圓）<input class="field" id="eTotal" type="number" min="0" placeholder="0"></label>
-   <label style="align-self:end"><button class="btn" id="addExpense" type="button">新增這筆</button></label>
-  </div>
-  <div class="tablewrap"><table><thead><tr><th>日期</th><th>店家</th><th>品項</th><th>未稅</th><th>稅額</th><th>含稅 JPY</th><th>折合 TWD</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div>
-  <p class="muted small" id="cardFoot"></p>
- </div>
- <p class="note">新增台新 Richart 卡：海外玩旅刷最高 3.3%（可於程式設定調整）。所有消費紀錄只儲存在這台裝置、這個瀏覽器的 localStorage，不會自動同步到其他裝置。建議定期自行備份。回饋試算為估算，不代表銀行保證核發。</p>
-</section>
-</main>
-<footer>用一點點期待，慢慢拼出福岡旅行的樣子。 ♡</footer>
+</main></div>
+<div class="modal" id="expenseModal"><div class="dialog"><div class="dialoghead"><h2 style="margin:0">新增一筆消費</h2><button class="close" id="closeExpense">×</button></div>
+<div class="formgrid">
+<label class="wide">使用信用卡<select id="card" class="field"><option value="union">聯邦吉鶴卡</option><option value="fubon">富邦 J 卡</option><option value="uniopen">中信 Uniopen 卡</option><option value="linepay">中信 LinePay 卡</option><option value="dbs">星展 eco 卡</option><option value="cube">國泰 Cube 卡</option><option value="richart">台新 Richart 卡</option></select></label>
+<label>日期<input id="expenseDate" type="date" class="field" value="2027-03-20"></label><label>幣別<select id="currency" class="field"><option value="JPY">日圓 JPY</option><option value="TWD">台幣 TWD</option></select></label>
+<label>未稅金額<input id="amount" type="number" min="0" step="1" class="field" placeholder="輸入金額"></label><label>消費稅<select id="tax" class="field"><option value="0">免稅／不含稅</option><option value=".08">8%</option><option value=".1">10%</option></select></label>
+<label class="wide">店家／品項<input id="merchant" class="field" placeholder="例如：便利商店、Suica、餐廳"></label>
+<label class="wide">回饋資格<select id="qualifier" class="field"><option value="standard">一般消費</option><option value="apple">聯邦 Apple Pay 加碼</option><option value="convenience">聯邦超商滿百</option><option value="base">僅基本回饋</option><option value="eligible">符合登錄／活動加碼</option><option value="uber">Uber</option></select></label>
+<div class="wide small muted" id="preview">含稅金額：0</div><div class="wide"><button class="btn" id="saveExpense" style="width:100%">儲存這筆消費</button></div>
+</div></div></div><div class="notice" id="notice"></div>
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
-$$('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-$$('#daytabs button').forEach(b=>b.addEventListener('click',()=>{$$('#daytabs button').forEach(x=>x.classList.toggle('active',x===b));$$('.daypanel').forEach(p=>p.classList.toggle('active',p.id==='day'+b.dataset.day))}));
-function tick(){const diff=new Date('2027-03-20T14:45:00+08:00')-new Date(),d=Math.max(0,Math.floor(diff/86400000)),hh=Math.max(0,Math.floor(diff%86400000/3600000)),m=Math.max(0,Math.floor(diff%3600000/60000));$('#countdown').innerHTML=[['天',d],['時',hh],['分',m]].map(([u,n])=>'<div class="countbox"><strong>'+n+'</strong>'+u+'</div>').join('')}tick();setInterval(tick,30000);
-let rate=Number(localStorage.getItem('fukuokaRate')||'0.2065');
-function syncRate(){rate=Math.max(0,Number(rate)||0);$('#homeRate').value=rate.toFixed(4);$('#expenseRate').value=rate.toFixed(4);localStorage.setItem('fukuokaRate',rate);renderExpenses()}
-syncRate();$('#homeRate').addEventListener('change',()=>{rate=Number($('#homeRate').value)||0;syncRate()});$('#saveRate').onclick=()=>{rate=Number($('#expenseRate').value)||0;syncRate()};
-const defaults=['確認護照效期','確認機票與座位','確認兩間飯店訂房資料','確認網路／eSIM','準備日幣與信用卡','確認太宰府及竈門神社交通','確認門司港／唐戶船班','出發前確認賞櫻花況','整理行李與充電器'];
-let todos=JSON.parse(localStorage.getItem('fukuokaTodos')||'null')||defaults.map(t=>({t,done:false}));
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderTodos(){$('#todos').innerHTML=todos.map((x,i)=>'<label class="todo-row '+(x.done?'done':'')+'"><input type="checkbox" data-i="'+i+'" '+(x.done?'checked':'')+'><span>'+escapeHtml(x.t)+'</span><button class="btn secondary" data-del="'+i+'" style="margin-left:auto;padding:2px 8px">刪除</button></label>').join('');$('#todos').querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{todos[+c.dataset.i].done=c.checked;saveTodos()});$('#todos').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{todos.splice(+b.dataset.del,1);saveTodos()})}
-function saveTodos(){localStorage.setItem('fukuokaTodos',JSON.stringify(todos));renderTodos()}
-$('#addTodo').onclick=()=>{const t=$('#newTodo').value.trim();if(t){todos.push({t,done:false});$('#newTodo').value='';saveTodos()}};renderTodos();
-const configs={
- union:{name:'聯邦吉鶴卡',base:2.5,cap:600,rule:'基本回饋 2.5%；Apple Pay 加碼 1.5%；超商加碼 3%，單筆折合台幣滿 NT$100 才符合，超商加碼回饋上限 NT$600。',foot:'Apple Pay 與超商加碼分開判斷；超商加碼才計入 NT$600 上限。'},
- fubon:{name:'富邦 J 卡',base:3,bonus:3,cap:1000,qual:1000,rule:'基本回饋 3%；完成登錄且單筆折合台幣滿 NT$1,000，另估算 3% 加碼，上限 NT$1,000。',foot:'登錄、指定通路與活動期間須符合銀行條款。'},
- uniopen:{name:'中信 Uniopen 卡',base:3,bonus:8,cap:500,qual:0,rule:'基本回饋 3%＋符合指定活動的 8% 加碼；加碼回饋上限 NT$500。',foot:'加碼通路及活動資格須依中信公告；本工具依你提供的規則試算。'},
- linepay:{name:'中信 LinePay 卡',base:2.8,bonus:2.2,cap:450,qual:0,rule:'基本回饋 2.8%＋符合活動的 2.2% 加碼；加碼回饋上限 NT$450。',foot:'加碼資格與活動期間須依中信公告。'},
- dbs:{name:'星展 eco 卡',base:1,bonus:4,cap:600,qual:0,rule:'基本回饋 1%＋符合活動的 4% 加碼；加碼回饋上限 NT$600。',foot:'加碼資格與活動期間須依星展公告。'},
- cube:{name:'國泰 Cube 卡',base:3,rule:'依你的設定以 3% 作為試算；預設店家 Suica，若是 Uber 可在店家欄修改。',foot:'實際權益方案及交易認定依國泰公告。'},
- richart:{name:'台新 Richart 卡',base:3.3,rule:'海外消費以「玩旅刷」最高 3.3% 試算；需先切換權益方案且符合指定海外消費認定。',foot:'3.3% 是符合資格時的最高試算，不代表所有海外交易均適用。'}
-};
-let selected=null,records=JSON.parse(localStorage.getItem('fukuokaExpenses')||'{}');
-function rowsFor(k){return records[k]||(records[k]=[])}
-function feeFor(r){return r.currency==='TWD'?0:(Number(r.total)||0)*rate*.015}
-function rewardFor(k,r,bonusUsed){const c=configs[k],twd=(Number(r.total)||0)*(r.currency==='TWD'?1:rate);let base=twd*c.base/100,bonus=0,capBonus=0,eligible=true,kind=r.qualifier||'standard';
- if(k==='union'){if(kind==='apple')bonus=twd*1.5/100;else if(kind==='convenience'&&twd>=100){bonus=Math.min(twd*3/100,Math.max(0,c.cap-bonusUsed));capBonus=bonus;}}
- else if(c.bonus){eligible=k==='fubon'?twd>=1000:(r.bonusEligible!==false);if(eligible){bonus=Math.min(twd*c.bonus/100,Math.max(0,c.cap-bonusUsed));capBonus=bonus;}}
- return {base,bonus,capBonus,fee:feeFor(r),net:base+bonus-fee,twd};}
-function calc(k){let total=0,base=0,bonus=0,capUsed=0,fee=0;rowsFor(k).forEach(r=>{const z=rewardFor(k,r,capUsed);total+=Number(r.total)||0;base+=z.base;bonus+=z.bonus;capUsed+=z.capBonus;fee+=z.fee});return{total,base,bonus,fee,net:base+bonus-fee,used:capUsed}}
-function renderExpenses(){let sumJpy=0,sumTwd=0,reward=0;Object.keys(configs).forEach(k=>rowsFor(k).forEach(r=>{const v=Number(r.total)||0;sumTwd+=v*(r.currency==='TWD'?1:rate);if(r.currency!=='TWD')sumJpy+=v;reward+=rewardFor(k,r,calcBonusBefore(k,r)).net}));$('#sumJpy').textContent='¥'+Math.round(sumJpy).toLocaleString('en-US');$('#sumTwd').textContent='NT$'+Math.round(sumTwd).toLocaleString('en-US');$('#sumReward').textContent='NT$'+Math.round(reward).toLocaleString('en-US');if(selected)renderCard()}
-function calcBonusBefore(k,row){let used=0;for(const r of rowsFor(k)){if(r===row)break;used+=rewardFor(k,r,used).bonus}return used}
-$$('.bank').forEach(b=>b.onclick=()=>selectCard(b.dataset.bank));
-function selectCard(k){selected=k;$$('.bank').forEach(b=>b.classList.toggle('selected',b.dataset.bank===k));$('#cardDetail').classList.remove('hidden');$('#eMerchant').readOnly=k==='cube';$('#eMerchant').value=k==='cube'?'Suica':'';renderCard()}
-function renderCard(){if(!selected)return;const c=configs[selected],x=calc(selected);$('#cardTitle').textContent=c.name;$('#cardRule').textContent=c.rule;$('#cardFoot').textContent=c.foot+' 所有日幣消費暫以 1.5% 海外手續費估算；台幣行前預訂不扣海外手續費。';if(c.cap){const pct=x.used/c.cap;$('#capArea').innerHTML='<p class="small">加碼回饋已使用：NT$'+Math.round(x.used)+'／'+c.cap+'</p><div class="progress"><span style="width:'+Math.min(100,pct*100)+'%;background:'+(pct<=1/3?'#b9daa5':pct<=2/3?'#f6d27a':'#f2a497')+'"></span></div><p class="small muted">加碼上限剩餘 NT$'+Math.max(0,Math.round(c.cap-x.used))+'</p>'+((selected==='union'||c.bonus)?'<p class="small muted">符合加碼條件時，剩餘額度約可再刷 ¥'+Math.round(Math.max(0,c.cap-x.used)/((selected==='union'?3:c.bonus)/100)/rate).toLocaleString('en-US')+'</p>':'') }else $('#capArea').innerHTML='<p class="small muted">此卡未設定加碼回饋上限。</p>';
- $('#expenseRows').innerHTML=rowsFor(selected).map((r,i)=>'<tr><td>'+escapeHtml(r.date||'')+'</td><td>'+escapeHtml(r.merchant||'')+'</td><td>'+escapeHtml(r.desc||'')+'</td><td>'+(r.currency==='TWD'?'NT$':'¥')+Math.round(r.pre||0).toLocaleString()+'</td><td>'+(r.currency==='TWD'?'NT$':'¥')+Math.round(r.tax||0).toLocaleString()+'</td><td>'+(r.currency==='TWD'?'NT$':'¥')+Math.round(r.total||0).toLocaleString()+'</td><td>NT$'+Math.round((r.total||0)*(r.currency==='TWD'?1:rate)).toLocaleString()+'</td><td><button class="btn secondary" data-edit="'+i+'" style="padding:2px 7px">編輯</button> <button class="btn secondary" data-rm="'+i+'" style="padding:2px 7px">刪除</button></td></tr>').join('');
- $('#expenseRows').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{rowsFor(selected).splice(+b.dataset.rm,1);saveRecords()});
- $('#expenseRows').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const i=+b.dataset.edit,r=rowsFor(selected)[i];const merchant=prompt('修改店家',r.merchant||'');if(merchant===null)return;const desc=prompt('修改品項／備註',r.desc||'');if(desc===null)return;const amount=prompt('修改含稅金額（'+(r.currency==='TWD'?'台幣':'日幣')+'）',String(Math.round(r.total)));if(amount===null)return;const n=Number(amount);if(!Number.isFinite(n)||n<=0){alert('金額需大於 0');return}r.merchant=merchant.trim();r.desc=desc.trim();r.total=n;r.pre=n/(1+(Number(r.taxRate)||0));r.tax=n-r.pre;saveRecords()})}
-function saveRecords(){localStorage.setItem('fukuokaExpenses',JSON.stringify(records));renderExpenses()}
-$('#ePre').oninput=()=>{const pre=Number($('#ePre').value)||0,tax=pre*Number($('#eTax').value);$('#eTaxAmt').value=Math.round(tax);$('#eTotal').value=Math.round(pre+tax)};
-$('#eTax').onchange=()=>$('#ePre').dispatchEvent(new Event('input'));
-$('#addExpense').onclick=()=>{if(!selected)return;const total=Number($('#eTotal').value)||0,pre=Number($('#ePre').value)||0,tax=Number($('#eTaxAmt').value)||0;if(total<=0){alert('請輸入含稅總額（日圓）。');return}const merchant=selected==='cube'?'Suica':($('#eMerchant').value.trim()||'未填店家');rowsFor(selected).push({date:$('#eDate').value,merchant,desc:$('#eDesc').value.trim(),pre,tax,total,currency:'JPY',qualifier:'standard'});$('#eDate').value='';$('#eDesc').value='';$('#ePre').value='';$('#eTaxAmt').value='';$('#eTotal').value='';saveRecords()};
-const sheet=$('#expenseSheet');let sheetCategory='其他',sheetCurrency='JPY';
-function updateQualification(){const k=$('#sheetCard').value,sel=$('#sheetQualification'),wrap=$('#sheetQualificationWrap'),hint=$('#qualificationHint');let opts=[];if(k==='union')opts=[['convenience','超商消費（單筆滿 NT$100，加碼 3%）'],['apple','Apple Pay（加碼 1.5%）']];else if(k==='fubon')opts=[['eligible','符合登錄／滿千加碼'],['base','僅基本回饋']];else if(k==='cube')opts=[['suica','Suica 儲值'],['uber','Uber（例外店家）']];else if(k==='richart')opts=[['eligible','海外玩旅刷（符合資格）'],['base','未符合／僅供記錄']];else opts=[['eligible','符合加碼資格'],['base','僅基本回饋']];sel.innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');wrap.style.display='block';hint.textContent=k==='union'?'依實際付款方式選擇，Apple Pay 與超商加碼不重複計算。':k==='fubon'?'若未完成登錄或未達單筆門檻，請選僅基本回饋。':k==='richart'?'請先在 Richart Life 切換玩旅刷，且交易須符合銀行認定。':'依實際活動／通路資格選擇。';}
-function openSheet(){sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');$('#sheetCard').value=selected||'uniopen';updateSheetCard();document.body.style.overflow='hidden'}
-function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-function updateSheetCard(){const k=$('#sheetCard').value,c=configs[k];$('#sheetCardRule').textContent=c.rule+' 日幣交易暫扣海外手續費 1.5%。';if(k==='cube')$('#sheetMerchant').value='Suica';updateQualification()}
-function updateSheetPreview(){const a=Number($('#sheetPre').value)||0,t=a*(Number($('#sheetTaxRate').value)||0),v=a+t;$('#sheetTotalPreview').textContent='含稅金額：'+(sheetCurrency==='JPY'?'¥'+Math.round(v).toLocaleString('en-US'):'NT$'+Math.round(v).toLocaleString('en-US')+'（約 ¥'+Math.round(v/rate).toLocaleString('en-US')+'）')}
-$('#openExpenseSheet').onclick=openSheet;$('#closeExpenseSheet').onclick=closeSheet;$('#cancelExpenseSheet').onclick=closeSheet;sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});$('#sheetCard').onchange=updateSheetCard;
-$$('#sheetCategories button').forEach(b=>b.onclick=()=>{sheetCategory=b.dataset.category;$$('#sheetCategories button').forEach(x=>x.classList.toggle('active',x===b));$('#categoryHint').textContent=sheetCategory==='其他'?'「其他」含伴手禮、御守、御朱印。':'已選擇「'+sheetCategory+'」分類。'});
-$$('.currency-pick').forEach(b=>b.onclick=()=>{sheetCurrency=b.dataset.currency;$$('.currency-pick').forEach(x=>x.classList.toggle('active',x===b));updateSheetPreview()});
-$$('.quick-pick').forEach(b=>b.onclick=()=>$('#sheetMerchant').value=b.dataset.merchant);
-$('#sheetPre').oninput=updateSheetPreview;$('#sheetTaxRate').onchange=updateSheetPreview;
-$('#saveExpenseSheet').onclick=()=>{const k=$('#sheetCard').value,a=Number($('#sheetPre').value)||0,taxRate=Number($('#sheetTaxRate').value)||0;if(a<=0){alert('請輸入消費金額。');return}const gross=a*(1+taxRate),total=sheetCurrency==='JPY'?gross:gross,pre=a,tax=gross-a,qualifier=$('#sheetQualification').value;let merchant=k==='cube'&&qualifier==='suica'?'Suica':($('#sheetMerchant').value.trim()||'未填店家');if(k==='cube'&&qualifier==='uber'&&!$('#sheetMerchant').value.trim())merchant='Uber';rowsFor(k).push({date:$('#sheetDate').value,merchant,desc:($('#sheetDesc').value.trim()?sheetCategory+'｜'+$('#sheetDesc').value.trim():sheetCategory),pre,tax,total,currency:sheetCurrency,category:sheetCategory,qualifier,bonusEligible:qualifier!=='base',taxRate});selectCard(k);saveRecords();closeSheet();showView('expense');renderCard()};
-$('#expenseSheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-renderExpenses();
-</script>
-
-<script>
-/* V3 interaction safety layer: keeps add actions working even if an earlier UI handler fails. */
 (()=>{
- const $=s=>document.querySelector(s);
- const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
- document.addEventListener('click',e=>{
-  const todo=e.target.closest('#addTodo');
-  if(todo){
-   e.preventDefault();e.stopImmediatePropagation();
-   const input=$('#newTodo'),value=input?.value.trim();if(!value){input?.focus();return}
-   const defaults=['確認護照效期','確認機票與座位','確認兩間飯店訂房資料','確認網路／eSIM','準備日幣與信用卡','確認太宰府及竈門神社交通','確認門司港／唐戶船班','出發前確認賞櫻花況','整理行李與充電器'];
-   const items=read('fukuokaTodos',defaults.map(t=>({t,done:false})));
-   const normalized=Array.isArray(items)?items:defaults.map(t=>({t,done:false}));
-   normalized.push({t:value,done:false});localStorage.setItem('fukuokaTodos',JSON.stringify(normalized));input.value='';
-   const host=$('#todos');if(host){const row=document.createElement('label');row.className='todo-row';const cb=document.createElement('input');cb.type='checkbox';const span=document.createElement('span');span.textContent=value;row.append(cb,span);host.append(row)}
-   return;
-  }
-  if(e.target.closest('#openExpenseSheet')){
-   e.preventDefault();e.stopImmediatePropagation();
-   const sheet=$('#expenseSheet');if(sheet){sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-   return;
-  }
-  if(e.target.closest('#closeExpenseSheet,#cancelExpenseSheet')){
-   e.preventDefault();e.stopImmediatePropagation();const sheet=$('#expenseSheet');sheet?.classList.remove('open');sheet?.setAttribute('aria-hidden','true');document.body.style.overflow='';return;
-  }
-  if(e.target.closest('#saveExpenseSheet')){
-   e.preventDefault();e.stopImmediatePropagation();
-   const card=$('#sheetCard')?.value||'uniopen',amount=Number($('#sheetPre')?.value)||0,rate=Number($('#sheetTaxRate')?.value)||0;
-   if(amount<=0){alert('請輸入消費金額。');$('#sheetPre')?.focus();return}
-   const currency=document.querySelector('.currency-pick.active')?.dataset.currency||'JPY';
-   const gross=amount*(1+rate),items=read('fukuokaExpenses',{});
-   if(!items[card])items[card]=[];
-   let qualifier=$('#sheetQualification')?.value||'standard';
-   let merchant=card==='cube'?(qualifier==='uber'?'Uber':'Suica'):($('#sheetMerchant')?.value.trim()||'未填店家');
-   items[card].push({date:$('#sheetDate')?.value||'',merchant,desc:($('#sheetDesc')?.value.trim()?($('#sheetCategories .active')?.dataset.category||'其他')+'｜'+$('#sheetDesc').value.trim():$('#sheetCategories .active')?.dataset.category||'其他'),pre:amount,tax:gross-amount,total:gross,currency,category:$('#sheetCategories .active')?.dataset.category||'其他',qualifier,bonusEligible:qualifier!=='base',taxRate:rate});
-   localStorage.setItem('fukuokaExpenses',JSON.stringify(items));
-   const sheet=$('#expenseSheet');sheet?.classList.remove('open');sheet?.setAttribute('aria-hidden','true');document.body.style.overflow='';
-   alert('消費已新增！');location.reload();return;
-  }
- },true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){const sheet=$('#expenseSheet');sheet?.classList.remove('open');sheet?.setAttribute('aria-hidden','true');document.body.style.overflow=''}});
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEYS={todo:'fukuoka2027_v3_todos',expense:'fukuoka2027_v3_expenses',rate:'fukuoka2027_v3_rate'};
+const defaults=['確認護照效期','確認機票與座位','確認兩間飯店訂房資料','確認網路／eSIM','準備日幣與信用卡','確認太宰府及竈門神社交通','確認門司港／唐戶船班','出發前確認賞櫻花況','整理行李與充電器'];
+const safeRead=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}};
+const safeWrite=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){return false}};
+let todos=safeRead(KEYS.todo,null);if(!Array.isArray(todos)){todos=defaults.map(t=>({id:crypto.randomUUID(),text:t,done:false}));safeWrite(KEYS.todo,todos)}
+let expenses=safeRead(KEYS.expense,[]);if(!Array.isArray(expenses))expenses=[];
+let rate=Number(safeRead(KEYS.rate,.2065))||.2065;
+const configs={
+ union:{name:'聯邦吉鶴',base:2.5,cap:600,bonus:3},fubon:{name:'富邦 J',base:3,cap:1000,bonus:3},uniopen:{name:'中信 Uniopen',base:3,cap:500,bonus:8},linepay:{name:'中信 LinePay',base:2.8,cap:450,bonus:2.2},dbs:{name:'星展 eco',base:1,cap:600,bonus:4},cube:{name:'國泰 Cube',base:3},richart:{name:'台新 Richart',base:3.3}
+};
+function notify(msg){const n=$('#notice');n.textContent=msg;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2200)}
+function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$$('#dayTabs button').forEach(b=>b.addEventListener('click',()=>{$$('#dayTabs button').forEach(x=>x.classList.toggle('active',x===b));$$('.daypanel').forEach(p=>p.classList.toggle('active',p.id==='day'+b.dataset.day))}));
+function tick(){const ms=new Date('2027-03-20T14:45:00+08:00')-new Date();const d=Math.max(0,Math.floor(ms/86400000)),h=Math.max(0,Math.floor(ms%86400000/3600000)),m=Math.max(0,Math.floor(ms%3600000/60000));$('#countdown').innerHTML=[[d,'天'],[h,'時'],[m,'分']].map(x=>'<div class="count"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')}tick();setInterval(tick,30000);
+function renderTodos(){$('#todoList').innerHTML=todos.map((t,i)=>'<div class="todo-row" data-id="'+t.id+'"><input type="checkbox" data-check="'+t.id+'" '+(t.done?'checked':'')+'><span '+(t.done?'style="text-decoration:line-through;color:#aaa"':'')+'>'+esc(t.text)+'</span><button class="btn light" data-remove="'+t.id+'" style="padding:5px 10px">刪除</button></div>').join('')}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persistTodos(){if(!safeWrite(KEYS.todo,todos))notify('瀏覽器未允許儲存，請確認非無痕模式');renderTodos()}
+$('#addTodo').addEventListener('click',()=>{const input=$('#todoInput'),text=input.value.trim();if(!text){input.focus();return}todos.push({id:crypto.randomUUID(),text,done:false});persistTodos();input.value='';notify('已新增並儲存到清單底部')});
+$('#todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addTodo').click()});
+$('#todoList').addEventListener('change',e=>{const id=e.target.dataset.check;if(!id)return;const t=todos.find(x=>x.id===id);if(t){t.done=e.target.checked;persistTodos()}});
+$('#todoList').addEventListener('click',e=>{const id=e.target.dataset.remove;if(!id)return;todos=todos.filter(x=>x.id!==id);persistTodos();notify('已刪除項目')});
+function money(n){return 'NT$'+Math.round(n).toLocaleString('en-US')}
+function gross(r){return Number(r.amount)*(1+Number(r.tax||0))}
+function calc(r){const c=configs[r.card],g=gross(r),twd=g*(r.currency==='TWD'?1:rate),fee=r.currency==='TWD'?0:twd*.015;let bonus=0;
+if(r.card==='union'){if(r.qualifier==='apple')bonus=twd*.015;else if(r.qualifier==='convenience'&&twd>=100)bonus=twd*.03}
+else if(c.bonus&&r.qualifier!=='base'&&(r.card!=='fubon'||twd>=1000))bonus=twd*c.bonus/100;
+return {twd,fee,base:twd*c.base/100,bonus,net:twd*c.base/100+bonus-fee}}
+function renderExpenses(){
+let jpy=0,twd=0,reward=0;expenses.forEach(r=>{const g=gross(r),z=calc(r);if(r.currency==='JPY')jpy+=g;twd+=z.twd;reward+=z.net});
+$('#sumJPY').textContent='¥'+Math.round(jpy).toLocaleString('en-US');$('#sumTWD').textContent=money(twd);$('#sumReward').textContent=money(reward);
+$('#bankGrid').innerHTML=Object.entries(configs).map(([k,c])=>{const list=expenses.filter(r=>r.card===k),total=list.reduce((a,r)=>a+calc(r).twd,0),bonus=list.reduce((a,r)=>a+calc(r).bonus,0),pct=c.cap?Math.min(100,bonus/c.cap*100):0;return '<div class="card span4"><span class="pill">'+c.name+'</span><h3 style="margin-top:10px">'+list.length+' 筆紀錄</h3><div class="big">'+money(total)+'</div><div class="small muted">預估加碼回饋 '+money(bonus)+'</div>'+(c.cap?'<div class="progress"><i style="width:'+pct+'%;background:'+(pct<=33.3?'#a9c39b':pct<=66.7?'#efc96d':'#e98f7c')+'"></i></div><div class="small muted">加碼額度 '+money(bonus)+' / '+money(c.cap)+'</div>':'<div class="small muted">未設定加碼上限</div>')+'</div>'}).join('');
+$('#allRecords').innerHTML=expenses.length?expenses.slice().reverse().map(r=>{const z=calc(r),g=gross(r);return '<div class="record"><div><b>'+esc(r.merchant||'未填店家')+' <span class="tag">'+configs[r.card].name+'</span></b><small>'+esc(r.date)+' · '+r.currency+' '+g.toLocaleString('en-US',{maximumFractionDigits:2})+'</small></div><strong>'+money(z.twd)+'</strong></div>'}).join(''):'<p class="muted small">目前還沒有消費紀錄。新增後會直接顯示在這裡，重新整理也會保留。</p>';
+}
+$('#rate').value=rate.toFixed(4);$('#saveRate').addEventListener('click',()=>{const v=Number($('#rate').value);if(v<=0){notify('請輸入正確匯率');return}rate=v;safeWrite(KEYS.rate,rate);renderExpenses();notify('匯率已儲存')});
+function openModal(){$('#expenseModal').classList.add('open')}function closeModal(){$('#expenseModal').classList.remove('open')}
+$('#openExpense').addEventListener('click',openModal);$('#closeExpense').addEventListener('click',closeModal);$('#expenseModal').addEventListener('click',e=>{if(e.target.id==='expenseModal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function updatePreview(){const a=Number($('#amount').value)||0,t=Number($('#tax').value)||0,c=$('#currency').value;$('#preview').textContent='含稅金額：'+(c==='JPY'?'¥':'NT$')+Math.round(a*(1+t)).toLocaleString('en-US')}
+['amount','tax','currency'].forEach(id=>$('#'+id).addEventListener('input',updatePreview));$('#card').addEventListener('change',()=>{const k=$('#card').value;if(k==='cube'){$('#merchant').value='Suica';$('#merchant').placeholder='國泰 Cube 預設 Suica；Uber 可修改'}else if(k==='union')$('#qualifier').value='convenience';else $('#qualifier').value='eligible'});
+$('#saveExpense').addEventListener('click',()=>{const amount=Number($('#amount').value);if(!(amount>0)){notify('請輸入大於 0 的消費金額');$('#amount').focus();return}
+const item={id:crypto.randomUUID(),card:$('#card').value,date:$('#expenseDate').value,currency:$('#currency').value,amount,tax:Number($('#tax').value),merchant:$('#merchant').value.trim()||'未填店家',qualifier:$('#qualifier').value};
+expenses.push(item);if(!safeWrite(KEYS.expense,expenses)){expenses.pop();notify('儲存失敗：請檢查瀏覽器儲存權限');return}
+renderExpenses();closeModal();$('#amount').value='';$('#merchant').value='';updatePreview();notify('消費已儲存，紀錄已更新')});
+renderTodos();renderExpenses();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
