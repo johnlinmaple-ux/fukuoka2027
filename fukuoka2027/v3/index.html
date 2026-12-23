@@ -41,6 +41,13 @@ h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:8px 0 24px}h3{font-size:1.18rem}
 footer{font-size:.9rem;padding:35px 20px}
 @media(max-width:760px){main{padding:20px 13px 55px}.hero{min-height:0;padding:28px 23px 20px}.hero:after{display:none}.dog{width:150px;margin:12px auto 0}.hero h1{font-size:2.45rem}.nav{gap:6px}.nav button{font-size:.82rem;padding:6px 10px}.timeline{padding:10px 14px}.event{grid-template-columns:75px 1fr;gap:10px;padding:13px 0}.event time{font-size:.82rem}.cardsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank{font-size:.9rem}.expense-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+</style><style>
+.expense-toolbar{display:flex;justify-content:flex-end;margin:12px 0 16px}.add-expense-main{border:0;border-radius:14px;background:#c95343;color:white;padding:13px 22px;font-weight:900;font-size:1.05rem;box-shadow:3px 3px 0 var(--ink)}
+.sheet-backdrop{display:none;position:fixed;inset:0;background:#261f1a7a;z-index:80;align-items:flex-end;justify-content:center}.sheet-backdrop.open{display:flex}.expense-sheet{width:min(100%,760px);max-height:92dvh;overflow:auto;background:#fffefa;border-radius:28px 28px 0 0;padding:22px 20px max(24px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0002}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet-head h3{font-size:1.55rem;margin:0}.sheet-close{border:0;background:transparent;font-size:2rem;color:#81766c}.sheet-field{margin:14px 0}.sheet-field>label,.sheet-label{display:block;font-weight:850;margin-bottom:7px}.sheet-input{width:100%;border:2px solid #e7dac4;border-radius:14px;background:#f5ecdc;padding:13px 14px;font-size:1rem;min-width:0}.sheet-hint{color:#81766c;font-size:.88rem;margin:6px 2px 0}
+.category-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.category-pick{border:2px solid #e7dac4;background:#f8f2e7;border-radius:18px;padding:11px 3px;font-weight:800;min-height:78px}.category-pick.active,.currency-pick.active{background:#c95343;color:white;border-color:#c95343}.category-pick span{display:block;font-size:1.4rem;margin-bottom:2px}
+.currency-picks,.sheet-two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}.currency-pick{border:2px solid #e7dac4;background:#f8f2e7;border-radius:16px;padding:13px;font-weight:900}.quick-picks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quick-pick{border:2px solid #e7dac4;border-radius:999px;padding:7px 14px;background:white;font-weight:750}.sheet-actions{display:flex;gap:10px;margin-top:20px}.sheet-actions button{flex:1;padding:14px;border-radius:14px;font-weight:900}.sheet-save{background:#c95343;color:white;border:2px solid #c95343}.sheet-cancel{background:white;border:2px solid #e7dac4}
+@media(max-width:430px){.expense-sheet{padding:18px 15px max(22px,env(safe-area-inset-bottom))}.category-picks{gap:5px}.category-pick{font-size:.86rem;padding:9px 1px}}
 </style>
 </head>
 <body>
@@ -158,7 +165,17 @@ footer{font-size:.9rem;padding:35px 20px}
  </div>
 </section>
 <section id="expense" class="view">
- <h2>💳 花費計算</h2>
+ <h2>💳 花費計算</h2><div class="expense-toolbar"><button class="add-expense-main" id="openExpenseSheet" type="button">＋ 新增消費</button></div>
+<div class="sheet-backdrop" id="expenseSheet" aria-hidden="true"><section class="expense-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet-head"><h3 id="sheetTitle">新增消費</h3><button class="sheet-close" id="closeExpenseSheet" type="button">×</button></div>
+<div class="sheet-field"><label for="sheetCard">付款方式</label><select class="sheet-input" id="sheetCard"><option value="union">聯邦吉鶴卡・超商滿百</option><option value="fubon">富邦 J 卡・滿千</option><option value="uniopen">中信 Uniopen 卡・優先刷</option><option value="linepay">中信 LinePay 卡</option><option value="dbs">星展 eco 卡</option><option value="cube">國泰 Cube 卡・交通</option><option value="richart">台新 Richart 卡・海外</option></select><p class="sheet-hint" id="sheetCardRule"></p></div>
+<div class="sheet-field"><span class="sheet-label">分類</span><div class="category-picks" id="sheetCategories"><button class="category-pick" data-category="住宿" type="button"><span>▦</span>住宿</button><button class="category-pick" data-category="交通" type="button"><span>♧</span>交通</button><button class="category-pick" data-category="飲食" type="button"><span>⚒</span>飲食</button><button class="category-pick" data-category="票券" type="button"><span>▤</span>票券</button><button class="category-pick active" data-category="其他" type="button"><span>♧</span>其他</button></div><p class="sheet-hint" id="categoryHint">「其他」含伴手禮、御守、御朱印。</p></div>
+<div class="sheet-field"><span class="sheet-label">幣別</span><div class="currency-picks"><button type="button" class="currency-pick active" data-currency="JPY">日幣 ¥</button><button type="button" class="currency-pick" data-currency="TWD">台幣 NT$</button></div><p class="sheet-hint">台幣＝行前預訂；日幣＝日本消費。</p></div>
+<div class="quick-picks"><button type="button" class="quick-pick" data-merchant="藥妝">藥妝</button><button type="button" class="quick-pick" data-merchant="唐吉訶德">唐吉訶德</button></div>
+<div class="sheet-field"><label for="sheetMerchant">店家</label><input class="sheet-input" id="sheetMerchant" placeholder="例：唐吉訶德"></div>
+<div class="sheet-two-col"><div class="sheet-field"><label for="sheetPre">未稅金額</label><input class="sheet-input" id="sheetPre" type="number" min="0" placeholder="500"></div><div class="sheet-field"><label for="sheetTaxRate">稅率</label><select class="sheet-input" id="sheetTaxRate"><option value="0.1">10%</option><option value="0.08">8%</option><option value="0">免稅／不加稅</option></select></div></div>
+<div class="sheet-two-col"><div class="sheet-field"><label for="sheetDate">行程日（可不選）</label><select class="sheet-input" id="sheetDate"><option value="">不指定</option><option value="2027-03-20">DAY 1・3/20</option><option value="2027-03-21">DAY 2・3/21</option><option value="2027-03-22">DAY 3・3/22</option><option value="2027-03-23">DAY 4・3/23</option><option value="2027-03-24">DAY 5・3/24</option></select></div><div class="sheet-field"><label for="sheetDesc">品項／備註</label><input class="sheet-input" id="sheetDesc" placeholder="可留空"></div></div>
+<p class="sheet-hint" id="sheetTotalPreview">含稅金額：¥0</p><div class="sheet-actions"><button class="sheet-cancel" id="cancelExpenseSheet" type="button">取消</button><button class="sheet-save" id="saveExpenseSheet" type="button">儲存消費</button></div></section></div>
  <div class="summary"><div class="card yellow"><span>刷卡總計（日幣）</span><strong id="sumJpy">¥0</strong></div><div class="card blue"><span>折合新台幣</span><strong id="sumTwd">NT$0</strong></div><div class="card green"><span>預估淨回饋</span><strong id="sumReward">NT$0</strong></div></div>
  <div class="ratebox"><b>日幣參考匯率</b> 1 JPY = <input class="field" id="expenseRate" type="number" min="0" step=".0001" value="0.2065"> TWD <button class="btn secondary" id="saveRate">更新匯率</button></div>
  <p class="muted small center">預估回饋會扣除海外交易手續費 1.5%；Richart 以海外「玩旅刷」最高 3.3% 試算，須先切換權益且符合資格。</p>
@@ -168,7 +185,7 @@ footer{font-size:.9rem;padding:35px 20px}
   <button class="bank" data-bank="uniopen"><b>中信 Uniopen 卡</b><small>基本 3%＋加碼 8%</small><span class="tag">優先刷</span></button>
   <button class="bank" data-bank="linepay"><b>中信 LinePay 卡</b><small>基本 2.8%＋加碼 2.2%</small></button>
   <button class="bank" data-bank="dbs"><b>星展 eco 卡</b><small>基本 1%＋加碼 4%</small></button>
-  <button class="bank" data-bank="cube"><b>國泰 Cube 卡</b><small>基本 3%｜逐筆 Suica</small><span class="tag">交通</span></button>
+  <button class="bank" data-bank="cube"><b>國泰 Cube 卡</b><small>基本 3%｜逐筆 Suica</small><span class="tag">交通</span></button><button class="bank" data-bank="richart"><b>台新 Richart 卡</b><small>海外消費最高 3.3%</small><span class="tag">海外</span></button>
   <button class="bank" data-bank="richart"><b>台新 Richart 卡</b><small>海外玩旅刷最高 3.3%</small><span class="tag">海外</span></button>
  </div>
  <div id="cardDetail" class="card hidden" style="margin-top:15px">
@@ -210,7 +227,7 @@ const configs={
  uniopen:{name:'中信 Uniopen 卡',base:3,bonus:8,cap:500,qual:0,rule:'基本 3%＋加碼 8%；加碼上限 NT$500。',foot:'加碼資格與通路認定請以銀行公告為準。'},
  linepay:{name:'中信 LinePay 卡',base:2.8,bonus:2.2,cap:450,qual:0,rule:'基本 2.8%＋加碼 2.2%；加碼上限 NT$450。',foot:'活動資格請以銀行公告為準。'},
  dbs:{name:'星展 eco 卡',base:1,bonus:4,cap:600,qual:0,rule:'基本 1%＋加碼 4%；加碼上限 NT$600。',foot:'活動資格請以銀行公告為準。'},
- cube:{name:'國泰 Cube 卡',base:3,bonus:0,cap:0,qual:0,rule:'基本 3%；依你的設定，店家固定記錄為 Suica，仍可逐筆輸入消費內容。',foot:'Suica 儲值／交易是否符合海外回饋，以國泰銀行實際認定為準。'},
+ cube:{name:'國泰 Cube 卡',base:3,bonus:0,cap:0,qual:0,rule:'基本 3%；依你的設定，店家固定記錄為 Suica，仍可逐筆輸入消費內容。',foot:'Suica 儲值／交易是否符合海外回饋，以國泰銀行實際認定為準。'},richart:{name:'台新 Richart 卡',base:3.3,bonus:0,cap:0,qual:0,rule:'海外消費以 3.3% 試算；需切換至符合資格的「玩旅刷」方案，實際適用通路及活動期間依台新銀行公告。',foot:'3.3% 為符合指定方案與通路時的上限試算，請確認已切換「玩旅刷」。'},
  richart:{name:'台新 Richart 卡',base:3.3,bonus:0,cap:0,qual:0,rule:'海外消費先以「玩旅刷」最高 3.3% 作為試算值；須於 Richart Life 切換至玩旅刷，並符合銀行指定海外消費認定。',foot:'3.3% 為最高回饋試算，非所有海外交易無條件適用；實際回饋、活動資格與回饋上限依台新銀行公告。'}
 };
 let selected=null,records=JSON.parse(localStorage.getItem('fukuokaExpenses')||'{}');
@@ -223,7 +240,22 @@ $('#expenseRows').innerHTML=rowsFor(selected).map((r,i)=>`<tr><td>${escapeHtml(r
 $('#ePre').oninput=()=>{let pre=Number($('#ePre').value)||0,tax=pre*Number($('#eTax').value);$('#eTaxAmt').value=Math.round(tax);$('#eTotal').value=Math.round(pre+tax)};
 $('#eTax').onchange=()=>$('#ePre').dispatchEvent(new Event('input'));
 $('#addExpense').onclick=()=>{if(!selected)return;let total=Number($('#eTotal').value)||0,pre=Number($('#ePre').value)||0,tax=Number($('#eTaxAmt').value)||0;if(total<=0){alert('請輸入含稅總額（日圓）。');return}let merchant=selected==='cube'?'Suica':($('#eMerchant').value.trim()||'未填店家');rowsFor(selected).push({date:$('#eDate').value,merchant,desc:$('#eDesc').value.trim(),pre,tax,total});$('#eDate').value='';$('#eDesc').value='';$('#ePre').value='';$('#eTaxAmt').value='';$('#eTotal').value='';$('#eMerchant').value=selected==='cube'?'Suica':'';saveRecords()};
-function saveRecords(){localStorage.setItem('fukuokaExpenses',JSON.stringify(records));renderExpenses()}renderExpenses();
+function saveRecords(){localStorage.setItem('fukuokaExpenses',JSON.stringify(records));renderExpenses()}
+const sheet=$('#expenseSheet');let sheetCategory='其他',sheetCurrency='JPY';
+function openSheet(){sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');$('#sheetCard').value=selected||'uniopen';updateSheetCard();document.body.style.overflow='hidden'}
+function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function updateSheetCard(){const k=$('#sheetCard').value,c=configs[k];$('#sheetCardRule').textContent=c.rule+' 海外手續費 1.5%。';if(k==='cube')$('#sheetMerchant').value='Suica'}
+function updateSheetPreview(){const a=Number($('#sheetPre').value)||0,t=a*(Number($('#sheetTaxRate').value)||0),v=a+t;$('#sheetTotalPreview').textContent='含稅金額：'+(sheetCurrency==='JPY'?'¥'+Math.round(v).toLocaleString('en-US'):'NTrenderExpenses();
+</script>
+</body>
+</html>+Math.round(v).toLocaleString('en-US')+'（約 ¥'+Math.round(v/rate).toLocaleString('en-US')+'）')}
+$('#openExpenseSheet').onclick=openSheet;$('#closeExpenseSheet').onclick=closeSheet;$('#cancelExpenseSheet').onclick=closeSheet;sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});$('#sheetCard').onchange=updateSheetCard;
+$('#sheetCategories button').forEach(b=>b.onclick=()=>{sheetCategory=b.dataset.category;$('#sheetCategories button').forEach(x=>x.classList.toggle('active',x===b));$('#categoryHint').textContent=sheetCategory==='其他'?'「其他」含伴手禮、御守、御朱印。':'已選擇「'+sheetCategory+'」分類。'});
+$('.currency-pick').forEach(b=>b.onclick=()=>{sheetCurrency=b.dataset.currency;$('.currency-pick').forEach(x=>x.classList.toggle('active',x===b));updateSheetPreview()});$('.quick-pick').forEach(b=>b.onclick=()=>$('#sheetMerchant').value=b.dataset.merchant);
+$('#sheetPre').oninput=updateSheetPreview;$('#sheetTaxRate').onchange=updateSheetPreview;
+$('#saveExpenseSheet').onclick=()=>{const k=$('#sheetCard').value,a=Number($('#sheetPre').value)||0,taxRate=Number($('#sheetTaxRate').value)||0;if(a<=0){alert('請輸入消費金額。');return}const gross=a*(1+taxRate),total=sheetCurrency==='JPY'?gross:gross/rate,pre=sheetCurrency==='JPY'?a:a/rate,merchant=k==='cube'?'Suica':($('#sheetMerchant').value.trim()||'未填店家');rowsFor(k).push({date:$('#sheetDate').value,merchant,desc:($('#sheetDesc').value.trim()?sheetCategory+'｜'+$('#sheetDesc').value.trim():sheetCategory),pre,tax:total-pre,total,currency:sheetCurrency,originalAmount:a,category:sheetCategory});selected=k;$('.bank').forEach(b=>b.classList.toggle('selected',b.dataset.bank===k));$('#cardDetail').classList.remove('hidden');saveRecords();closeSheet();showView('expense');renderCard()};
+$('#expenseSheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+renderExpenses();
 </script>
 </body>
 </html>
