@@ -267,5 +267,48 @@ $('#saveExpenseSheet').onclick=()=>{const k=$('#sheetCard').value,a=Number($('#s
 $('#expenseSheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 renderExpenses();
 </script>
+
+<script>
+/* V3 interaction safety layer: keeps add actions working even if an earlier UI handler fails. */
+(()=>{
+ const $=s=>document.querySelector(s);
+ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+ document.addEventListener('click',e=>{
+  const todo=e.target.closest('#addTodo');
+  if(todo){
+   e.preventDefault();e.stopImmediatePropagation();
+   const input=$('#newTodo'),value=input?.value.trim();if(!value){input?.focus();return}
+   const items=read('fukuokaTodos',[]);
+   const normalized=Array.isArray(items)?items:([]);
+   normalized.push({t:value,done:false});localStorage.setItem('fukuokaTodos',JSON.stringify(normalized));input.value='';
+   const host=$('#todos');if(host){const row=document.createElement('label');row.className='todo-row';const cb=document.createElement('input');cb.type='checkbox';const span=document.createElement('span');span.textContent=value;row.append(cb,span);host.append(row)}
+   return;
+  }
+  if(e.target.closest('#openExpenseSheet')){
+   e.preventDefault();e.stopImmediatePropagation();
+   const sheet=$('#expenseSheet');if(sheet){sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+   return;
+  }
+  if(e.target.closest('#closeExpenseSheet,#cancelExpenseSheet')){
+   e.preventDefault();e.stopImmediatePropagation();const sheet=$('#expenseSheet');sheet?.classList.remove('open');sheet?.setAttribute('aria-hidden','true');document.body.style.overflow='';return;
+  }
+  if(e.target.closest('#saveExpenseSheet')){
+   e.preventDefault();e.stopImmediatePropagation();
+   const card=$('#sheetCard')?.value||'uniopen',amount=Number($('#sheetPre')?.value)||0,rate=Number($('#sheetTaxRate')?.value)||0;
+   if(amount<=0){alert('請輸入消費金額。');$('#sheetPre')?.focus();return}
+   const currency=document.querySelector('.currency-pick.active')?.dataset.currency||'JPY';
+   const gross=amount*(1+rate),items=read('fukuokaExpenses',{});
+   if(!items[card])items[card]=[];
+   let qualifier=$('#sheetQualification')?.value||'standard';
+   let merchant=card==='cube'?(qualifier==='uber'?'Uber':'Suica'):($('#sheetMerchant')?.value.trim()||'未填店家');
+   items[card].push({date:$('#sheetDate')?.value||'',merchant,desc:($('#sheetDesc')?.value.trim()?($('#sheetCategories .active')?.dataset.category||'其他')+'｜'+$('#sheetDesc').value.trim():$('#sheetCategories .active')?.dataset.category||'其他'),pre:amount,tax:gross-amount,total:gross,currency,category:$('#sheetCategories .active')?.dataset.category||'其他',qualifier,bonusEligible:qualifier!=='base',taxRate:rate});
+   localStorage.setItem('fukuokaExpenses',JSON.stringify(items));
+   const sheet=$('#expenseSheet');sheet?.classList.remove('open');sheet?.setAttribute('aria-hidden','true');document.body.style.overflow='';
+   alert('消費已新增！');location.reload();return;
+  }
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const sheet=$('#expenseSheet');sheet?.classList.remove('open');sheet?.setAttribute('aria-hidden','true');document.body.style.overflow=''}});
+})();
+</script>
 </body>
 </html>
