@@ -52,7 +52,7 @@
 <label>日期<input id="expenseDate" type="date" class="field" value="2027-03-20"></label><label>幣別<select id="currency" class="field"><option value="JPY">日圓 JPY</option><option value="TWD">台幣 TWD</option></select></label>
 <label>未稅金額<input id="amount" type="number" min="0" step="1" class="field" placeholder="輸入金額"></label><label>消費稅<select id="tax" class="field"><option value="0">免稅／不含稅</option><option value=".08">8%</option><option value=".1">10%</option></select></label>
 <label class="wide">店家／品項<input id="merchant" class="field" placeholder="例如：便利商店、Suica、餐廳"></label>
-<label class="wide">回饋資格<select id="qualifier" class="field"><option value="standard">一般消費</option><option value="apple">聯邦 Apple Pay 加碼</option><option value="convenience">聯邦超商滿百</option><option value="base">僅基本回饋</option><option value="eligible">符合登錄／活動加碼</option><option value="uber">Uber</option></select></label>
+<label class="wide">適用回饋方案<select id="qualifier" class="field"></select><span class="small muted" id="rewardHint">預設已登錄／切換至該卡加碼方案，可依實際消費調整。</span></label>
 <div class="wide small muted" id="preview">含稅金額：0</div><div class="wide"><button class="btn" id="saveExpense" style="width:100%">儲存這筆消費</button></div>
 </div></div></div><div class="notice" id="notice"></div>
 <script>
@@ -84,6 +84,15 @@ let rate=Number(safeRead(KEYS.rate,.2065))||.2065;
 const configs={
  union:{name:'聯邦吉鶴',base:2.5,cap:600,bonus:3},fubon:{name:'富邦 J',base:3,cap:1000,bonus:3},uniopen:{name:'中信 Uniopen',base:3,cap:500,bonus:8},linepay:{name:'中信 LinePay',base:2.8,cap:450,bonus:2.2},dbs:{name:'星展 eco',base:1,cap:600,bonus:4},cube:{name:'國泰 Cube',base:3},richart:{name:'台新 Richart',base:3.3}
 };
+const rewardChoices={
+ union:[['convenience','超商滿百加碼 +3%（單筆滿 NT$100）'],['apple','Apple Pay 加碼 +1.5%'],['base','僅基本回饋 2.5%']],
+ fubon:[['eligible','已登錄：滿千加碼 +3%（單筆滿 NT$1,000）'],['base','僅基本回饋 3%']],
+ uniopen:[['eligible','已登錄：指定通路加碼 +8%'],['base','僅基本回饋 3%']],
+ linepay:[['eligible','已登錄：Line Pay 加碼 +2.2%'],['base','僅基本回饋 2.8%']],
+ dbs:[['eligible','已登錄：指定通路加碼 +4%'],['base','僅基本回饋 1%']],
+ cube:[['standard','交通：Suica 儲值（3%）'],['uber','Uber 消費（3%）']],
+ richart:[['eligible','已切換「玩旅刷」：海外 3.3%'],['base','未切換／不符合活動：以基本回饋估算']]
+};
 function notify(msg){const n=$('#notice');n.textContent=msg;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2200)}
 function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
 $$('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
@@ -98,10 +107,12 @@ $('#todoList').addEventListener('change',e=>{const id=e.target.dataset.check;if(
 $('#todoList').addEventListener('click',e=>{const id=e.target.dataset.remove;if(!id)return;todos=todos.filter(x=>x.id!==id);persistTodos();notify('已刪除項目')});
 function money(n){return 'NT$'+Math.round(n).toLocaleString('en-US')}
 function gross(r){return Number(r.amount)*(1+Number(r.tax||0))}
-function calc(r){const c=configs[r.card],g=gross(r),twd=g*(r.currency==='TWD'?1:rate),fee=r.currency==='TWD'?0:twd*.015;let bonus=0;
+function calc(r){const c=configs[r.card],g=gross(r),twd=g*(r.currency==='TWD'?1:rate),fee=r.currency==='TWD'?0:twd*.015;let base=twd*c.base/100,bonus=0;
 if(r.card==='union'){if(r.qualifier==='apple')bonus=twd*.015;else if(r.qualifier==='convenience'&&twd>=100)bonus=twd*.03}
-else if(c.bonus&&r.qualifier!=='base'&&(r.card!=='fubon'||twd>=1000))bonus=twd*c.bonus/100;
-return {twd,fee,base:twd*c.base/100,bonus,net:twd*c.base/100+bonus-fee}}
+else if(r.card==='fubon'&&r.qualifier==='eligible'&&twd>=1000)bonus=twd*.03;
+else if(['uniopen','linepay','dbs'].includes(r.card)&&r.qualifier==='eligible')bonus=twd*c.bonus/100;
+else if(r.card==='richart'&&r.qualifier==='eligible')base=twd*.033;
+return {twd,fee,base,bonus,net:base+bonus-fee}}
 function renderExpenses(){
 let jpy=0,twd=0,reward=0;expenses.forEach(r=>{const g=gross(r),z=calc(r);if(r.currency==='JPY')jpy+=g;twd+=z.twd;reward+=z.net});
 $('#sumJPY').textContent='¥'+Math.round(jpy).toLocaleString('en-US');$('#sumTWD').textContent=money(twd);$('#sumReward').textContent=money(reward);
@@ -111,8 +122,16 @@ $('#allRecords').innerHTML=expenses.length?expenses.slice().reverse().map(r=>{co
 $('#rate').value=rate.toFixed(4);$('#saveRate').addEventListener('click',()=>{const v=Number($('#rate').value);if(v<=0){notify('請輸入正確匯率');return}rate=v;safeWrite(KEYS.rate,rate);renderExpenses();notify('匯率已儲存')});
 function openModal(){$('#expenseModal').classList.add('open')}function closeModal(){$('#expenseModal').classList.remove('open')}
 $('#openExpense').addEventListener('click',openModal);$('#closeExpense').addEventListener('click',closeModal);$('#expenseModal').addEventListener('click',e=>{if(e.target.id==='expenseModal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-function updatePreview(){const a=Number($('#amount').value)||0,t=Number($('#tax').value)||0,c=$('#currency').value;$('#preview').textContent='含稅金額：'+(c==='JPY'?'¥':'NT$')+Math.round(a*(1+t)).toLocaleString('en-US')}
-['amount','tax','currency'].forEach(id=>$('#'+id).addEventListener('input',updatePreview));$('#card').addEventListener('change',()=>{const k=$('#card').value;if(k==='cube'){$('#merchant').value='Suica';$('#merchant').placeholder='國泰 Cube 預設 Suica；Uber 可修改'}else if(k==='union')$('#qualifier').value='convenience';else $('#qualifier').value='eligible'});
+function updateRewardChoices(){const k=$('#card').value,opts=rewardChoices[k]||[['base','僅基本回饋']];$('#qualifier').innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');$('#qualifier').value=opts[0][0];$('#rewardHint').textContent=k==='union'?'選擇 Apple Pay 或超商滿百；超商加碼有單筆門檻及 NT$600 額度。':k==='fubon'?'預設已登錄；單筆消費達 NT$1,000 才計算加碼。':k==='cube'?'交通：Suica 為預設店家，Uber 可修改店家。':k==='richart'?'預設已切換「玩旅刷」，海外回饋以 3.3% 估算。':'預設已登錄活動；若該筆不符合指定通路，可切換成僅基本回饋。';if(k==='cube'){if(!$('#merchant').value||$('#merchant').value==='Suica')$('#merchant').value='Suica';$('#merchant').placeholder='Suica 預設；Uber 可修改'}else if($('#merchant').value==='Suica')$('#merchant').value='';}
+function updatePreview(){const a=Number($('#amount').value)||0,t=Number($('#tax').value)||0,c=$('#currency').value;$('#preview').textContent='含稅金額：'+(c==='JPY'?'¥':'NT
+$('#saveExpense').addEventListener('click',()=>{const amount=Number($('#amount').value);if(!(amount>0)){notify('請輸入大於 0 的消費金額');$('#amount').focus();return}
+const item={id:crypto.randomUUID(),card:$('#card').value,date:$('#expenseDate').value,currency:$('#currency').value,amount,tax:Number($('#tax').value),merchant:$('#merchant').value.trim()||'未填店家',qualifier:$('#qualifier').value};
+expenses.push(item);if(!safeWrite(KEYS.expense,expenses)){expenses.pop();notify('儲存失敗：請檢查瀏覽器儲存權限');return}
+renderExpenses();closeModal();$('#amount').value='';$('#merchant').value='';updatePreview();notify('消費已儲存，紀錄已更新')});
+renderTodos();renderExpenses();
+})();
+</script></body></html>)+Math.round(a*(1+t)).toLocaleString('en-US')}
+['amount','tax','currency'].forEach(id=>$('#'+id).addEventListener('input',updatePreview));$('#card').addEventListener('change',updateRewardChoices);
 $('#saveExpense').addEventListener('click',()=>{const amount=Number($('#amount').value);if(!(amount>0)){notify('請輸入大於 0 的消費金額');$('#amount').focus();return}
 const item={id:crypto.randomUUID(),card:$('#card').value,date:$('#expenseDate').value,currency:$('#currency').value,amount,tax:Number($('#tax').value),merchant:$('#merchant').value.trim()||'未填店家',qualifier:$('#qualifier').value};
 expenses.push(item);if(!safeWrite(KEYS.expense,expenses)){expenses.pop();notify('儲存失敗：請檢查瀏覽器儲存權限');return}
