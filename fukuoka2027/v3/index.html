@@ -235,11 +235,11 @@ const configs={
 let selected=null,records=JSON.parse(localStorage.getItem('fukuokaExpenses')||'{}');
 function rowsFor(k){return records[k]||(records[k]=[])}
 function feeFor(r){return r.currency==='TWD'?0:(Number(r.total)||0)*rate*.015}
-function rewardFor(k,r,bonusUsed){const c=configs[k],twd=(Number(r.total)||0)*(r.currency==='TWD'?1:rate);let base=twd*c.base/100,bonus=0,eligible=true,kind=r.qualifier||'standard';
- if(k==='union'){if(kind==='apple')bonus=twd*1.5/100;else if(kind==='convenience'&&twd>=100)bonus=Math.min(twd*3/100,Math.max(0,c.cap-bonusUsed));}
- else if(c.bonus){eligible=k==='fubon'?twd>=1000:(r.bonusEligible!==false);if(eligible)bonus=Math.min(twd*c.bonus/100,Math.max(0,c.cap-bonusUsed));}
- return {base,bonus,fee:feeFor(r),net:base+bonus-fee,twd};}
-function calc(k){let total=0,base=0,bonus=0,fee=0;rowsFor(k).forEach(r=>{const z=rewardFor(k,r,bonus);total+=Number(r.total)||0;base+=z.base;bonus+=z.bonus;fee+=z.fee});return{total,base,bonus,fee,net:base+bonus-fee,used:bonus}}
+function rewardFor(k,r,bonusUsed){const c=configs[k],twd=(Number(r.total)||0)*(r.currency==='TWD'?1:rate);let base=twd*c.base/100,bonus=0,capBonus=0,eligible=true,kind=r.qualifier||'standard';
+ if(k==='union'){if(kind==='apple')bonus=twd*1.5/100;else if(kind==='convenience'&&twd>=100){bonus=Math.min(twd*3/100,Math.max(0,c.cap-bonusUsed));capBonus=bonus;}}
+ else if(c.bonus){eligible=k==='fubon'?twd>=1000:(r.bonusEligible!==false);if(eligible){bonus=Math.min(twd*c.bonus/100,Math.max(0,c.cap-bonusUsed));capBonus=bonus;}}
+ return {base,bonus,capBonus,fee:feeFor(r),net:base+bonus-fee,twd};}
+function calc(k){let total=0,base=0,bonus=0,capUsed=0,fee=0;rowsFor(k).forEach(r=>{const z=rewardFor(k,r,capUsed);total+=Number(r.total)||0;base+=z.base;bonus+=z.bonus;capUsed+=z.capBonus;fee+=z.fee});return{total,base,bonus,fee,net:base+bonus-fee,used:capUsed}}
 function renderExpenses(){let sumJpy=0,sumTwd=0,reward=0;Object.keys(configs).forEach(k=>rowsFor(k).forEach(r=>{const v=Number(r.total)||0;sumTwd+=v*(r.currency==='TWD'?1:rate);if(r.currency!=='TWD')sumJpy+=v;reward+=rewardFor(k,r,calcBonusBefore(k,r)).net}));$('#sumJpy').textContent='¥'+Math.round(sumJpy).toLocaleString('en-US');$('#sumTwd').textContent='NT$'+Math.round(sumTwd).toLocaleString('en-US');$('#sumReward').textContent='NT$'+Math.round(reward).toLocaleString('en-US');if(selected)renderCard()}
 function calcBonusBefore(k,row){let used=0;for(const r of rowsFor(k)){if(r===row)break;used+=rewardFor(k,r,used).bonus}return used}
 $$('.bank').forEach(b=>b.onclick=()=>selectCard(b.dataset.bank));
