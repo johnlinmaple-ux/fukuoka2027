@@ -186,11 +186,21 @@ $('#rate').value=rate.toFixed(4);$('#saveRate').addEventListener('click',()=>{co
 function openModal(){$('#expenseModal').classList.add('open')}function closeModal(){$('#expenseModal').classList.remove('open')}
 $('#openExpense').addEventListener('click',openModal);$('#closeExpense').addEventListener('click',closeModal);$('#expenseModal').addEventListener('click',e=>{if(e.target.id==='expenseModal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function updateRewardChoices(){const k=$('#card').value,opts=rewardChoices[k]||[['base','僅基本回饋']];$('#qualifier').innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');$('#qualifier').value=opts[0][0];$('#rewardHint').textContent=k==='union'?'選擇 Apple Pay 或超商滿百；超商加碼有單筆門檻及 NT$600 額度。':k==='fubon'?'預設已登錄；單筆消費達 NT$1,000 才計算加碼。':k==='cube'?'交通：Suica 為預設店家，Uber 可修改店家。':k==='richart'?'預設已切換「玩旅刷」，海外回饋以 3.3% 估算。':'預設已登錄活動；若該筆不符合指定通路，可切換成僅基本回饋。';if(k==='cube'){if(!$('#merchant').value||$('#merchant').value==='Suica')$('#merchant').value='Suica';$('#merchant').placeholder='Suica 預設；Uber 可修改'}else if($('#merchant').value==='Suica')$('#merchant').value='';}
-function updatePreview(){const a=Number($('#amount').value)||0,t=Number($('#tax').value)||0,c=$('#currency').value;$('#preview').textContent='含稅金額：'+(c==='JPY'?'¥':'NT
-$('#saveExpense').addEventListener('click',()=>{const amount=Number($('#amount').value);if(!(amount>0)){notify('請輸入大於 0 的消費金額');$('#amount').focus();return}
-const item={id:crypto.randomUUID(),card:$('#card').value,date:$('#expenseDate').value,currency:$('#currency').value,amount,tax:Number($('#tax').value),merchant:$('#merchant').value.trim()||'未填店家',qualifier:$('#qualifier').value};
-expenses.push(item);if(!safeWrite(KEYS.expense,expenses)){expenses.pop();notify('儲存失敗：請檢查瀏覽器儲存權限');return}
-renderExpenses();closeModal();$('#amount').value='';$('#merchant').value='';updatePreview();notify('消費已儲存，紀錄已更新')});
+function updatePreview(){
+ const a=Number($('#amount').value)||0,t=Number($('#tax').value)||0,c=$('#currency').value;
+ $('#preview').textContent='含稅金額：'+(c==='JPY'?'¥':'NT$')+Math.round(a*(1+t)).toLocaleString('en-US');
+}
+['amount','tax','currency'].forEach(id=>$('#'+id).addEventListener('input',updatePreview));
+$('#card').addEventListener('change',updateRewardChoices);
+updateRewardChoices();updatePreview();
+$('#saveExpense').addEventListener('click',()=>{
+ const amount=Number($('#amount').value);
+ if(!(amount>0)){notify('請輸入大於 0 的消費金額');$('#amount').focus();return}
+ const item={id:crypto.randomUUID(),card:$('#card').value,date:$('#expenseDate').value,currency:$('#currency').value,amount,tax:Number($('#tax').value),merchant:$('#merchant').value.trim()||'未填店家',qualifier:$('#qualifier').value};
+ expenses.push(item);
+ if(!safeWrite(KEYS.expense,expenses)){expenses.pop();notify('儲存失敗：請檢查瀏覽器儲存權限');return}
+ renderExpenses();closeModal();$('#amount').value='';$('#merchant').value='';updatePreview();notify('消費已儲存，紀錄已更新');
+});
 renderTodos();renderExpenses();
 })();
 </script></body></html>)+Math.round(a*(1+t)).toLocaleString('en-US')}
