@@ -278,8 +278,9 @@ renderExpenses();
   if(todo){
    e.preventDefault();e.stopImmediatePropagation();
    const input=$('#newTodo'),value=input?.value.trim();if(!value){input?.focus();return}
-   const items=read('fukuokaTodos',[]);
-   const normalized=Array.isArray(items)?items:([]);
+   const defaults=['確認護照效期','確認機票與座位','確認兩間飯店訂房資料','確認網路／eSIM','準備日幣與信用卡','確認太宰府及竈門神社交通','確認門司港／唐戶船班','出發前確認賞櫻花況','整理行李與充電器'];
+   const items=read('fukuokaTodos',defaults.map(t=>({t,done:false})));
+   const normalized=Array.isArray(items)?items:defaults.map(t=>({t,done:false}));
    normalized.push({t:value,done:false});localStorage.setItem('fukuokaTodos',JSON.stringify(normalized));input.value='';
    const host=$('#todos');if(host){const row=document.createElement('label');row.className='todo-row';const cb=document.createElement('input');cb.type='checkbox';const span=document.createElement('span');span.textContent=value;row.append(cb,span);host.append(row)}
    return;
